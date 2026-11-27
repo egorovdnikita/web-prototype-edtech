@@ -55,7 +55,7 @@ export function ChatsView({ subject }: { subject: Subject }) {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-4">
       <header className={cn(open && "hidden lg:block")}>
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">чаты</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">чаты</h1>
         <p className="text-sm text-ink-muted">Вопросы по курсу, поддержка наставника и группы.</p>
       </header>
 
@@ -76,7 +76,7 @@ export function ChatsView({ subject }: { subject: Subject }) {
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{c.title}</span>
-                  <span className="block truncate text-[13px] text-ink-muted">
+                  <span className="block truncate text-[length:var(--app-type-13)] text-ink-muted">
                     {locked(c) ? "Появится, когда назначат наставника" : lastLine(c, sent[c.id])}
                   </span>
                 </span>
@@ -85,11 +85,11 @@ export function ChatsView({ subject }: { subject: Subject }) {
             </li>
           ))}
           {!hasGroup(subject) && (
-            <li className="rounded-box-m bg-surface-subtle p-3 text-[13px] text-ink-muted">
+            <li className="rounded-box-m bg-surface-subtle p-3 text-[length:var(--app-type-13)] text-ink-muted">
               На тарифе «{COURSES[subject].tariff}» наставник — в общем чате курса, мини-группы нет.
             </li>
           )}
-          <li className="mt-2 rounded-box-m border border-dashed border-line p-3 text-[12px] text-ink-muted">
+          <li className="mt-2 rounded-box-m border border-dashed border-line p-3 text-[length:var(--font-size-12)] text-ink-muted">
             Прототип: переносить ли чаты из мессенджера в платформу — открытый вопрос. Здесь — как это выглядело бы внутри.
           </li>
         </ul>
@@ -146,11 +146,11 @@ function Conversation({
         </button>
         <span className="min-w-0">
           <span className="block truncate font-bold">{chat.title}</span>
-          <span className="block truncate text-[12px] text-ink-muted">{chat.members}</span>
+          <span className="block truncate text-[length:var(--font-size-12)] text-ink-muted">{chat.members}</span>
         </span>
       </header>
       {chat.pinned && (
-        <p className="flex items-start gap-2 border-b border-line-subtle bg-accent-soft px-4 py-2 text-[13px]">
+        <p className="flex items-start gap-2 border-b border-line-subtle bg-accent-soft px-4 py-2 text-[length:var(--app-type-13)]">
           <Icon name="paperclip" size="min" className="mt-0.5 shrink-0 text-current" />
           {chat.pinned}
         </p>
@@ -159,7 +159,7 @@ function Conversation({
         {messages.map((m) => (
           <li key={m.id} className={cn("flex max-w-[85%] flex-col", m.mine ? "self-end items-end" : "self-start")}>
             {!m.mine && (
-              <span className="mb-0.5 text-[12px] font-bold">
+              <span className="mb-0.5 text-[length:var(--font-size-12)] font-bold">
                 {m.author}
                 {m.role && (
                   <span className="ml-1 rounded-full bg-accent-soft px-1.5 font-semibold text-ink-accent">
@@ -170,13 +170,13 @@ function Conversation({
             )}
             <span
               className={cn(
-                "rounded-box-l px-3 py-2 text-[15px] leading-snug",
+                "rounded-box-l px-3 py-2 text-[length:var(--app-type-15)] leading-snug",
                 m.mine ? "rounded-br-box-xs bg-accent text-accent-on" : "rounded-bl-box-xs bg-surface-subtle",
               )}
             >
               {m.text}
             </span>
-            <span className="mt-0.5 flex gap-2 text-[11px] text-ink-muted">
+            <span className="mt-0.5 flex gap-2 text-[length:var(--app-type-11)] text-ink-muted">
               {m.at}
               {!m.mine && !m.role && (
                 <button
@@ -206,14 +206,14 @@ function Conversation({
           onChange={(e) => setText(e.target.value)}
           placeholder="Сообщение…"
           aria-label="Сообщение"
-          className="min-w-0 flex-1 rounded-full border border-line-strong bg-surface-page px-4 py-2.5 text-[15px] focus:border-accent"
+          className="min-w-0 flex-1 rounded-full border border-line-strong bg-surface-page px-4 py-2.5 text-[length:var(--app-type-15)] focus:border-accent"
         />
         <Button type="submit" disabled={!text.trim()} aria-label="Отправить">
           <Icon name="send-square" size="xs" className="text-current" />
         </Button>
       </form>
       {chat.kind === "course" && (
-        <p className="border-t border-line-subtle px-4 py-1.5 text-[11px] text-ink-muted">
+        <p className="border-t border-line-subtle px-4 py-1.5 text-[length:var(--app-type-11)] text-ink-muted">
           Личное — наставнику:{" "}
           <Link href={`/${subject}/mentor`} className="font-semibold text-ink-accent">
             сообщения

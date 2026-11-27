@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source": "box-ui",
+  "inputsSha256": "bf1caf9a53e7e2be6fe65571dc62a8d6dc71513bf11b0fd4a43299040434f13d",
+  "componentsCssSha256": "2cb55862362ddb6b3eab6d839b3ed4c9f126b2aaca739c7750d20558890789d8",
+  "inputs": [
+    "packages/tokens/scripts/build.mjs",
+    "packages/tokens/scripts/parse-figma.mjs",
+    "tokens/figma/brand-color.txt",
+    "tokens/figma/brand-icon.txt",
+    "tokens/figma/brand-rounding.txt",
+    "tokens/figma/brand-type.txt",
+    "tokens/figma/docs.json",
+    "tokens/figma/meta.json",
+    "tokens/figma/prim-color.txt",
+    "tokens/figma/prim-rounding.txt",
+    "tokens/figma/prim-size.txt",
+    "tokens/figma/prim-spacing.txt",
+    "tokens/figma/prim-type.txt",
+    "tokens/figma/sys-appearance.txt",
+    "tokens/figma/sys-color.txt",
+    "tokens/figma/sys-responsive.txt",
+    "tokens/figma/sys-state.txt",
+    "tokens/figma/sys-status.txt",
+    "tokens/figma/sys-theme.txt"
+  ]
+}

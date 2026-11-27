@@ -33,13 +33,13 @@ export function MentorView({ subject }: { subject: Subject }) {
         </span>
         <div className="min-w-0">
           <p className="text-sm text-ink-muted">ваш наставник · {SUBJECTS[subject].title.toLowerCase()}</p>
-          <h1 className="text-[24px] font-extrabold leading-tight sm:text-[28px]">{mentor.name}</h1>
+          <h1 className="text-[length:var(--font-size-24)] font-extrabold leading-tight sm:text-[length:var(--font-size-28)]">{mentor.name}</h1>
           <p className="text-sm text-ink-muted">
             {mentor.about} {mentor.hours}, {mentor.reply}.
           </p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {mentor.tags.map((t) => (
-              <li key={t} className="rounded-full bg-surface-subtle px-2.5 py-0.5 text-[12px] font-semibold text-ink-muted">
+              <li key={t} className="rounded-full bg-surface-subtle px-2.5 py-0.5 text-[length:var(--font-size-12)] font-semibold text-ink-muted">
                 {t}
               </li>
             ))}
@@ -159,7 +159,7 @@ function Chat({ subject }: { subject: Subject }) {
           <li key={m.id} className={cn("flex max-w-[85%] flex-col gap-1", m.from === "me" ? "self-end items-end" : "self-start")}>
             <div
               className={cn(
-                "rounded-box-l px-3.5 py-2.5 text-[15px] leading-relaxed",
+                "rounded-box-l px-3.5 py-2.5 text-[length:var(--app-type-15)] leading-relaxed",
                 m.from === "me" ? "rounded-br-box-s bg-accent text-accent-on" : "rounded-bl-box-s bg-surface-subtle",
               )}
             >
@@ -177,7 +177,7 @@ function Chat({ subject }: { subject: Subject }) {
                 m.text
               )}
             </div>
-            <span className="text-[11px] text-ink-subtle">
+            <span className="text-[length:var(--app-type-11)] text-ink-subtle">
               {m.from === "mentor" ? mentor.name : "вы"} · {m.at}
             </span>
           </li>
@@ -254,7 +254,7 @@ function Chat({ subject }: { subject: Subject }) {
             )}
           </div>
         )}
-        <p className="flex items-start gap-1.5 text-[12px] text-ink-muted">
+        <p className="flex items-start gap-1.5 text-[length:var(--font-size-12)] text-ink-muted">
           Вопрос по проверке ДЗ — тоже сюда: наставник передаст проверяющему. Проверяющий анонимен и в личку не пишет.
         </p>
       </form>
@@ -295,8 +295,8 @@ function IndividualPlan({ subject }: { subject: Subject }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className={cn("block font-semibold leading-snug")}>{found.item.title}</span>
-                  <span className="block text-[13px] text-ink-muted">{why}</span>
-                  <span className={cn("block text-[12px] font-semibold", status === "overdue" ? "text-ink-accent" : "text-ink-muted")}>
+                  <span className="block text-[length:var(--app-type-13)] text-ink-muted">{why}</span>
+                  <span className={cn("block text-[length:var(--font-size-12)] font-semibold", status === "overdue" ? "text-ink-accent" : "text-ink-muted")}>
                     {finished ? (status === "review" ? "сдано, на проверке" : "сделано") : due}
                   </span>
                 </span>
@@ -335,7 +335,7 @@ function Exams({ subject }: { subject: Subject }) {
           <p className="font-semibold">
             {when.weekday}, {when.day} {when.month}, {exam.time} · записаны
           </p>
-          <p className="text-[13px] text-ink-muted">Тема «Политика», билеты 1–{TICKETS[TICKETS.length - 1].number} · 20 минут</p>
+          <p className="text-[length:var(--app-type-13)] text-ink-muted">Тема «Политика», билеты 1–{TICKETS[TICKETS.length - 1].number} · 20 минут</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <ButtonLink href={`/${subject}/exam`} size="s">
               Войти в зачёт
@@ -364,11 +364,11 @@ function Exams({ subject }: { subject: Subject }) {
               <span className="font-semibold">
                 {x.date} · {x.topic}, {x.ticket.toLowerCase()}
               </span>
-              <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-bold", x.passed ? "bg-status-soft text-status-ink" : "bg-accent-soft text-ink-accent")}>
+              <span className={cn("rounded-full px-2 py-0.5 text-[length:var(--app-type-11)] font-bold", x.passed ? "bg-status-soft text-status-ink" : "bg-accent-soft text-ink-accent")}>
                 {x.passed ? "зачтено" : "не зачтено"}
               </span>
             </p>
-            <p className="mt-2 rounded-box-m border border-line p-2.5 text-[13px] leading-relaxed bg-surface-raised">{x.feedback}</p>
+            <p className="mt-2 rounded-box-m border border-line p-2.5 text-[length:var(--app-type-13)] leading-relaxed bg-surface-raised">{x.feedback}</p>
           </li>
         ))}
       </ol>

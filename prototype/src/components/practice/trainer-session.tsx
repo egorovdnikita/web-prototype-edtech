@@ -83,7 +83,7 @@ export function TrainerSession({ subject, set }: { subject: Subject; set: Traine
       </nav>
 
       <header className="flex flex-col gap-2">
-        <h1 className="app-display text-[26px] normal-case leading-tight sm:text-[32px]">{setTitle(set)}</h1>
+        <h1 className="app-display text-[length:var(--app-type-26)] normal-case leading-tight sm:text-[length:var(--font-size-32)]">{setTitle(set)}</h1>
         <div className="flex items-center gap-3 text-sm">
           <span className="shrink-0 font-semibold">{done ? "Итоги" : `${index + 1} из ${queue.length}`}</span>
           <span className="flex h-2 flex-1 overflow-hidden rounded-full bg-surface-subtle" aria-hidden>
@@ -95,7 +95,7 @@ export function TrainerSession({ subject, set }: { subject: Subject; set: Traine
 
       {!done ? (
         <section className="rounded-box-l border border-line bg-surface-raised p-4 sm:p-5">
-          <p className="flex items-center gap-2 text-[13px] font-semibold text-ink-muted">
+          <p className="flex items-center gap-2 text-[length:var(--app-type-13)] font-semibold text-ink-muted">
             <span className="rounded-full bg-surface-subtle px-2 py-0.5 font-extrabold text-ink">№{task.ege}</span>
             {task.topic}
           </p>
@@ -206,7 +206,7 @@ function Summary({
     <section className="flex flex-col gap-4">
       <div className="rounded-box-l bg-surface-subtle p-5">
         <p className="flex items-baseline gap-2">
-          <span className="app-display text-[44px] leading-none">
+          <span className="app-display text-[length:var(--font-size-44)] leading-none">
             <span>{right}</span>
           </span>
           <span className="text-lg font-bold">из {total}</span>

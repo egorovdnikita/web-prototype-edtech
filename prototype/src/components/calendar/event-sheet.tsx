@@ -91,7 +91,7 @@ export function EventSheet({
 
   return (
     <Sheet title={event.title} onClose={onClose}>
-      <p className="text-[13px] font-semibold uppercase tracking-wide text-ink-muted">
+      <p className="text-[length:var(--app-type-13)] font-semibold uppercase tracking-wide text-ink-muted">
         {MEETING_LABEL[event.kind]} ·{" "}
         {event.subject === "all"
           ? "все предметы"
@@ -158,7 +158,7 @@ export function EventSheet({
               <Button size="l" disabled>
                 Войти — за 15 минут до начала
               </Button>
-              <p className="text-[13px] text-ink-muted">
+              <p className="text-[length:var(--app-type-13)] text-ink-muted">
                 Записываться не нужно: вебинар для всего курса, без ограничения
                 мест.
               </p>
@@ -187,7 +187,7 @@ export function EventSheet({
                 <Icon name="check-circle" variant="bold" size="2xs" /> Вы
                 записаны
               </p>
-              <p className="text-[13px] text-ink-muted">
+              <p className="text-[length:var(--app-type-13)] text-ink-muted">
                 Напомним за час. Войти можно из календаря и из задач недели —
                 кнопка появится за 15 минут до начала.
               </p>
@@ -204,7 +204,7 @@ export function EventSheet({
               <Button size="l" disabled>
                 Мест нет
               </Button>
-              <p className="text-[13px] text-ink-muted">
+              <p className="text-[length:var(--app-type-13)] text-ink-muted">
                 Если кто-то отменит запись, место освободится. Ближайшие встречи
                 — в календаре.
               </p>
@@ -255,14 +255,14 @@ export function ExamSheet({
 
   return (
     <Sheet title={EXAM.title} onClose={onClose}>
-      <p className="text-[13px] font-semibold uppercase tracking-wide text-ink-muted">
+      <p className="text-[length:var(--app-type-13)] font-semibold uppercase tracking-wide text-ink-muted">
         зачёт · {SUBJECTS[subject].short}
       </p>
       <h2 className="mt-1 text-xl font-extrabold">{EXAM.title}</h2>
       <p className="mt-1 text-sm text-ink-muted">
         {EXAM.topic} · {EXAM.minutes} минут по видеосвязи · ведёт {EXAM.host}
       </p>
-      <p className="mt-3 rounded-box-m bg-surface-subtle p-3 text-[13px] leading-relaxed">
+      <p className="mt-3 rounded-box-m bg-surface-subtle p-3 text-[length:var(--app-type-13)] leading-relaxed">
         Зачёт — раз в месяц. Выберите окно наставника; если не получится прийти,
         отмените запись заранее — окно достанется другому.
       </p>

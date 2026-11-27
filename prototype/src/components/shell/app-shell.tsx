@@ -47,7 +47,7 @@ function switchTarget(pathname: string, subject: Subject, section: string) {
 
 function Logo() {
   return (
-    <Link href="/" className="app-display app-wordmark min-w-0 break-words text-[13px] leading-tight text-ink no-underline">
+    <Link href="/" className="app-display app-wordmark min-w-0 break-words text-[length:var(--app-type-13)] leading-tight text-ink no-underline">
       web-prototype-edtech
     </Link>
   );
@@ -58,7 +58,7 @@ function SubjectSwitch({ subject, section, compact }: { subject: Subject; sectio
     <div
       role="tablist"
       aria-label="Предмет"
-      className={cn("flex rounded-full border border-line bg-surface-raised p-1", compact ? "text-[13px]" : "text-sm")}
+      className={cn("flex rounded-full border border-line bg-surface-raised p-1", compact ? "text-[length:var(--app-type-13)]" : "text-sm")}
     >
       {(Object.keys(SUBJECTS) as Subject[]).map((s) => {
         const active = s === subject;
@@ -94,7 +94,7 @@ function Bell({ subject }: { subject: Subject }) {
     >
       <Icon name="bell" size="2xs" className="text-current" />
       {unread > 0 && (
-        <span className="absolute right-1 top-1 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-5 text-accent-on">
+        <span className="absolute right-1 top-1 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-[length:var(--app-type-11)] font-bold leading-5 text-accent-on">
           {unread}
         </span>
       )}
@@ -109,7 +109,7 @@ function NavBadge({ subject, href }: { subject: Subject; href: string }) {
   return (
     <span
       aria-label={`ошибок: ${total}`}
-      className="grid min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-5 text-accent-on"
+      className="grid min-w-5 place-items-center rounded-full bg-accent px-1 text-[length:var(--app-type-11)] font-bold leading-5 text-accent-on"
     >
       {total}
     </span>
@@ -196,7 +196,7 @@ export function AppShell({ subject, children }: { subject: Subject; children: Re
               href={`/${subject}${item.href}`}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-semibold no-underline",
+                "flex min-h-14 flex-col items-center justify-center gap-1 text-[length:var(--app-type-11)] font-semibold no-underline",
                 active ? "text-ink-accent" : "text-ink-muted",
               )}
             >

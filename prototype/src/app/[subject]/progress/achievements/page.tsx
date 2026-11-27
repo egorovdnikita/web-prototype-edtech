@@ -15,7 +15,7 @@ export default function AchievementsPage({ params }: { params: { subject: Subjec
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5">
       <header className="flex flex-col gap-3">
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">ачивки</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">ачивки</h1>
         <ProgressTabs subject={subject} />
         <p className="text-sm text-ink-muted">
           Собрано <span className="font-bold text-ink">{earned}</span> из {achievements.length}. Выдаются сами — за учебные
@@ -34,8 +34,8 @@ export default function AchievementsPage({ params }: { params: { subject: Subjec
           >
             <Medal earned={a.earned} />
             <span className={cn("app-display text-base leading-tight", !a.earned && "text-ink-muted")}>{a.title}</span>
-            <span className="text-[13px] leading-snug text-ink-muted">{a.why}</span>
-            <span className={cn("mt-auto text-[11px] font-bold", a.earned ? "text-ink-accent" : "text-ink-subtle")}>
+            <span className="text-[length:var(--app-type-13)] leading-snug text-ink-muted">{a.why}</span>
+            <span className={cn("mt-auto text-[length:var(--app-type-11)] font-bold", a.earned ? "text-ink-accent" : "text-ink-subtle")}>
               {a.earned ? `получена ${a.date}` : "ещё не получена"}
             </span>
           </li>

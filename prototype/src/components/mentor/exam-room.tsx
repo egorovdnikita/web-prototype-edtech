@@ -71,7 +71,7 @@ export function ExamRoom({ subject }: { subject: Subject }) {
     return (
       <div className="mx-auto flex max-w-xl flex-col gap-4">
         <section className="rounded-box-l bg-surface-subtle p-5 text-center">
-          <p className="app-display mt-2 text-[28px]">{r.passed ? "зачёт!" : "не зачтено"}</p>
+          <p className="app-display mt-2 text-[length:var(--font-size-28)]">{r.passed ? "зачёт!" : "не зачтено"}</p>
           <p className="text-sm text-ink-muted">
             Билет №{r.ticket} · {r.date} · {mentor.name}
           </p>
@@ -80,7 +80,7 @@ export function ExamRoom({ subject }: { subject: Subject }) {
           <p className="app-display text-ink-accent">обратная связь</p>
           <p className="mt-1 leading-relaxed">{r.feedback}</p>
         </section>
-        <p className="text-[13px] text-ink-muted">
+        <p className="text-[length:var(--app-type-13)] text-ink-muted">
           Запись зачёта видят только наставник и ведущий наставник. Результат — на странице наставника.
         </p>
         <ButtonLink href={`/${subject}/mentor`} size="l">
@@ -109,7 +109,7 @@ export function ExamRoom({ subject }: { subject: Subject }) {
         </Link>
       </nav>
       <header>
-        <h1 className="text-[24px] font-extrabold leading-tight sm:text-[28px]">{EXAM.title}</h1>
+        <h1 className="text-[length:var(--font-size-24)] font-extrabold leading-tight sm:text-[length:var(--font-size-28)]">{EXAM.title}</h1>
         <p className="text-sm text-ink-muted">
           {EXAM.topic} · {EXAM.minutes} минут · {mentor.name}
           {when && ` · ${when.weekday}, ${when.day} ${when.month}, ${exam!.time}`}
@@ -146,7 +146,7 @@ export function ExamRoom({ subject }: { subject: Subject }) {
             )}
             {/* Своё окно */}
             {stage !== "check" && (
-              <div className="absolute bottom-2 right-2 grid aspect-video w-20 place-items-center sm:bottom-3 sm:right-3 rounded-box-m border-2 border-surface-page bg-surface-subtle text-[11px] font-semibold text-ink-muted sm:w-40">
+              <div className="absolute bottom-2 right-2 grid aspect-video w-20 place-items-center sm:bottom-3 sm:right-3 rounded-box-m border-2 border-surface-page bg-surface-subtle text-[length:var(--app-type-11)] font-semibold text-ink-muted sm:w-40">
                 {cam ? "вы" : "камера выкл."}
               </div>
             )}
@@ -180,7 +180,7 @@ export function ExamRoom({ subject }: { subject: Subject }) {
               <Button size="l" onClick={() => setStage("waiting")} disabled={!mic}>
                 Войти в зачёт
               </Button>
-              {!mic && <p className="text-[13px] text-ink-muted">Включите микрофон — без него ответить не получится.</p>}
+              {!mic && <p className="text-[length:var(--app-type-13)] text-ink-muted">Включите микрофон — без него ответить не получится.</p>}
             </>
           )}
 
@@ -255,7 +255,7 @@ export function ExamRoom({ subject }: { subject: Subject }) {
               )}
             </>
           )}
-          <p className="mt-auto text-[12px] text-ink-muted">
+          <p className="mt-auto text-[length:var(--font-size-12)] text-ink-muted">
             Зачёт записывается. Запись видят только наставник и ведущий наставник.
           </p>
         </section>

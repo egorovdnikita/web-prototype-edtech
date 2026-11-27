@@ -19,7 +19,7 @@ export default function GradebookPage({ params }: { params: { subject: Subject }
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <header className="flex flex-col gap-3">
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">зачётка</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">зачётка</h1>
         <ProgressTabs subject={subject} />
       </header>
 
@@ -29,7 +29,7 @@ export default function GradebookPage({ params }: { params: { subject: Subject }
           <Stamp subject={subject} state={g.stamps[1].stamp ? "earned" : "pending"} size={72} label={`Печать за октябрь: ${STAMP[subject].name}`} />
           <div className="min-w-0">
             <p className="text-sm font-semibold">Октябрь · {SUBJECTS[subject].title.toLowerCase()}</p>
-            <p className="app-display text-[32px] leading-tight">
+            <p className="app-display text-[length:var(--font-size-32)] leading-tight">
               <span>{g.points}</span> из {g.max}
             </p>
             <p className="text-sm text-ink-muted">баллов обязательного плана · {g.percent}%</p>
@@ -44,7 +44,7 @@ export default function GradebookPage({ params }: { params: { subject: Subject }
             ? "Больше 60% набрано — печать за октябрь ваша. Всё, что сверху, — для себя и для экзамена."
             : `До печати — ещё ${g.needTasks} ${plural(g.needTasks, ["задание", "задания", "заданий"])} обязательного плана.`}
         </p>
-        <p className="mt-1 text-[13px] text-ink-muted">
+        <p className="mt-1 text-[length:var(--app-type-13)] text-ink-muted">
           Каждое обязательное задание — {POINTS_PER_TASK} баллов. Печать — если за месяц набрано больше {STAMP_THRESHOLD}%. Допы «на 100» не
           считаются.
         </p>
@@ -72,7 +72,7 @@ export default function GradebookPage({ params }: { params: { subject: Subject }
                   return (
                     <li key={month} className="flex shrink-0 flex-col items-center gap-1">
                       <Stamp subject={s} state={state} size={48} label={`${month}: ${state === "earned" ? "печать" : state === "pending" ? "идёт" : "нет печати"}`} />
-                      <span className="text-[11px] text-ink-muted">{month.slice(0, 3)}</span>
+                      <span className="text-[length:var(--app-type-11)] text-ink-muted">{month.slice(0, 3)}</span>
                     </li>
                   );
                 })}
@@ -96,7 +96,7 @@ export default function GradebookPage({ params }: { params: { subject: Subject }
               </span>{" "}
               за оба предмета. Следующий розыгрыш — {DRAW.next}.
             </p>
-            <p className="mt-1 text-[13px] text-ink-muted">Призы: {DRAW.prizes.join(", ")}.</p>
+            <p className="mt-1 text-[length:var(--app-type-13)] text-ink-muted">Призы: {DRAW.prizes.join(", ")}.</p>
             <div className="mt-4 rounded-box-m border border-line-strong p-4 bg-surface-raised">
               <p className="app-display text-ink-accent">итоги · {DRAW.last.month}</p>
               <p className="mt-1 font-bold">Вы выиграли: {DRAW.last.prize}</p>

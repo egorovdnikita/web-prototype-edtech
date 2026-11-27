@@ -36,7 +36,7 @@ export function TrainerGrid({ subject }: { subject: Subject }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h2 className="font-bold">Тренажёр по номерам ЕГЭ</h2>
-          <p className="text-[13px] text-ink-muted">
+          <p className="text-[length:var(--app-type-13)] text-ink-muted">
             1 часть, проверка сразу. В прототипе — задания для №1–6, в действующем тренажёре — {stats.bankTotal}.
           </p>
         </div>
@@ -50,7 +50,7 @@ export function TrainerGrid({ subject }: { subject: Subject }) {
           const body = (
             <>
               <span className="text-base font-extrabold">{r.number}</span>
-              <span className="text-[11px] font-semibold text-ink-muted">
+              <span className="text-[length:var(--app-type-11)] font-semibold text-ink-muted">
                 {r.available === 0 ? "нет" : r.percent === null ? "—" : `${r.percent}%`}
               </span>
             </>
@@ -91,7 +91,7 @@ export function TrainerGrid({ subject }: { subject: Subject }) {
           Микс по всем номерам
         </ButtonLink>
       </div>
-      <p className="text-[12px] text-ink-muted">
+      <p className="text-[length:var(--font-size-12)] text-ink-muted">
         Процент — по тренажёру и тестам уроков. Ниже {WEAK_BELOW}% — номер в «слабых».
       </p>
     </section>
@@ -114,7 +114,7 @@ export function TrainerStats({ subject }: { subject: Subject }) {
         ].map((s) => (
           <div key={s.label} className="rounded-box-l border border-line bg-surface-raised p-3">
             <p className="app-display text-2xl">{s.value}</p>
-            <p className="text-[12px] leading-tight text-ink-muted">{s.label}</p>
+            <p className="text-[length:var(--font-size-12)] leading-tight text-ink-muted">{s.label}</p>
           </div>
         ))}
       </div>
@@ -140,7 +140,7 @@ export function TrainerStats({ subject }: { subject: Subject }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[12px] text-ink-muted">Черта — {WEAK_BELOW}%: ниже неё номер попадает в «слабые».</p>
+        <p className="mt-3 text-[length:var(--font-size-12)] text-ink-muted">Черта — {WEAK_BELOW}%: ниже неё номер попадает в «слабые».</p>
       </section>
 
       {stats.weak.length > 0 && (

@@ -39,11 +39,15 @@ const config: Config = {
       },
       // Inter на полступени легче: bold — 600, extrabold — 700.
       fontWeight: {
-        bold: "600",
-        extrabold: "700",
+        normal: "var(--font-weight-regular)",
+        medium: "var(--font-weight-medium)",
+        semibold: "var(--font-weight-semibold)",
+        bold: "var(--font-weight-semibold)",
+        extrabold: "var(--font-weight-bold)",
       },
       borderRadius: {
         // box-*: у Tailwind уже есть rounded-s / rounded-l (логические стороны)
+        full: "var(--rounding-9999)",
         "box-xs": "var(--rounding-xs)",
         "box-s": "var(--rounding-s)",
         "box-m": "var(--rounding-m)",

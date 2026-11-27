@@ -33,7 +33,7 @@ function Chip({
       disabled={state === "correct"}
       data-status={state === "wrong" ? "negative" : state === "correct" ? "positive" : undefined}
       className={cn(
-        "flex min-h-11 items-center gap-2 rounded-box-m border-2 px-3 py-2 text-left text-[15px] font-semibold leading-snug transition-colors",
+        "flex min-h-11 items-center gap-2 rounded-box-m border-2 px-3 py-2 text-left text-[length:var(--app-type-15)] font-semibold leading-snug transition-colors",
         state === "idle" && "border-line bg-surface-raised hover:border-line-strong",
         state === "selected" && "border-accent bg-surface-raised",
         state === "correct" && "border-transparent bg-status-soft",
@@ -62,7 +62,7 @@ function useFlash() {
 }
 
 function Hint({ children }: { children: ReactNode }) {
-  return <p className="text-[13px] text-ink-muted">{children}</p>;
+  return <p className="text-[length:var(--app-type-13)] text-ink-muted">{children}</p>;
 }
 
 /** Панель вариантов. На телефоне прилипает к низу над вкладками: цель
@@ -103,7 +103,7 @@ export function Pick({ data, seed, onMistake, onDone }: MechanicProps<Extract<Tr
             {r.clues && (
               <ol className="flex flex-col gap-2">
                 {r.clues.slice(0, solved ? r.clues.length : clues).map((c, i) => (
-                  <li key={i} className="flex gap-2 rounded-box-m bg-surface-subtle p-3 text-[15px] leading-snug">
+                  <li key={i} className="flex gap-2 rounded-box-m bg-surface-subtle p-3 text-[length:var(--app-type-15)] leading-snug">
                     <span className="font-bold text-ink-accent">{i + 1}.</span>
                     {c}
                   </li>
@@ -228,7 +228,7 @@ export function Slots({ data, seed, onMistake, onDone }: MechanicProps<Extract<T
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="rounded-box-l bg-surface-raised p-4 text-[17px] leading-[2.4]">
+      <p className="rounded-box-l bg-surface-raised p-4 text-[length:var(--app-type-17)] leading-[2.4]">
         {parts.map((part, k) => {
           if (k % 2 === 0) return <span key={k}>{part}</span>;
           const i = Number(part);
@@ -309,7 +309,7 @@ export function Order({ data, seed, onMistake, onDone }: MechanicProps<Extract<T
           <li
             key={i}
             className={cn(
-              "flex min-h-11 items-center gap-3 rounded-box-m border-2 px-3 py-2 text-[15px] leading-snug",
+              "flex min-h-11 items-center gap-3 rounded-box-m border-2 px-3 py-2 text-[length:var(--app-type-15)] leading-snug",
               i < placed ? "border-transparent bg-status-soft font-semibold" : "border-dashed border-line",
               i === placed && "border-accent",
             )}
@@ -318,7 +318,7 @@ export function Order({ data, seed, onMistake, onDone }: MechanicProps<Extract<T
             {i < placed ? (
               <span className="flex flex-1 flex-wrap items-baseline justify-between gap-x-2">
                 {item}
-                {data.notes && <span className="text-[13px] font-bold text-status-ink">{data.notes[i]}</span>}
+                {data.notes && <span className="text-[length:var(--app-type-13)] font-bold text-status-ink">{data.notes[i]}</span>}
               </span>
             ) : (
               <span className="text-sm text-ink-subtle">что дальше?</span>
@@ -388,7 +388,7 @@ export function Sort({ data, seed, onMistake, onDone }: MechanicProps<Extract<Tr
                 onClick={() => setSel(sel === i ? null : i)}
               >
                 {data.items[i].text}
-                {placed && <span className="block text-[13px] font-normal">→ {data.categories[data.items[i].category]}</span>}
+                {placed && <span className="block text-[length:var(--app-type-13)] font-normal">→ {data.categories[data.items[i].category]}</span>}
               </Chip>
             );
           })}
@@ -406,12 +406,12 @@ export function Sort({ data, seed, onMistake, onDone }: MechanicProps<Extract<Tr
                 disabled={sel === null}
                 onClick={() => drop(ci)}
                 className={cn(
-                  "flex min-h-14 min-w-0 flex-col items-center justify-center rounded-box-m border-2 px-1 py-2 text-center text-[13px] font-bold leading-tight hyphens-auto transition-colors sm:text-sm",
+                  "flex min-h-14 min-w-0 flex-col items-center justify-center rounded-box-m border-2 px-1 py-2 text-center text-[length:var(--app-type-13)] font-bold leading-tight hyphens-auto transition-colors sm:text-sm",
                   sel !== null ? "border-accent bg-surface-raised hover:bg-accent-soft" : "border-line bg-surface-subtle text-ink-muted",
                 )}
               >
                 {c}
-                <span className="mt-0.5 text-[12px] font-semibold text-ink-muted">{count ? `уже ${count}` : "пусто"}</span>
+                <span className="mt-0.5 text-[length:var(--font-size-12)] font-semibold text-ink-muted">{count ? `уже ${count}` : "пусто"}</span>
               </button>
             );
           })}
@@ -434,7 +434,7 @@ export function Fragments({ data, onMistake, onDone }: MechanicProps<Extract<Tra
       <Hint>
         Найдено {found.length} из {data.errors}
       </Hint>
-      <p className="rounded-box-l bg-surface-raised p-4 text-[17px] leading-[2.2]">
+      <p className="rounded-box-l bg-surface-raised p-4 text-[length:var(--app-type-17)] leading-[2.2]">
         {data.parts.map((part, k) => {
           if (typeof part === "string") return <span key={k}>{part}</span>;
           if (found.includes(k))
@@ -508,12 +508,12 @@ export function MapPlace({ data, seed, onMistake, onDone }: MechanicProps<Extrac
             className="fill-surface-subtle"
           />
           <path d="M190 300 L225 284 L262 288 L276 280 L300 285 L320 280 L320 300 Z" className="fill-surface-subtle" />
-          <text x="8" y="120" className="fill-ink-muted text-[9px] italic">Балтийское</text>
-          <text x="8" y="131" className="fill-ink-muted text-[9px] italic">море</text>
+          <text x="8" y="120" className="fill-ink-muted text-[length:var(--app-type-9)] italic">Балтийское</text>
+          <text x="8" y="131" className="fill-ink-muted text-[length:var(--app-type-9)] italic">море</text>
           {data.landmarks.map((l) => (
             <g key={l.label}>
               <rect x={l.x - 3} y={l.y - 3} width="6" height="6" className="fill-ink" />
-              <text x={l.x + 6} y={l.y + 3} className="fill-ink text-[10px] font-semibold">
+              <text x={l.x + 6} y={l.y + 3} className="fill-ink text-[length:var(--font-size-10)] font-semibold">
                 {l.label}
               </text>
             </g>
@@ -554,7 +554,7 @@ export function MapPlace({ data, seed, onMistake, onDone }: MechanicProps<Extrac
               {placed && (
                 <span
                   className={cn(
-                    "pointer-events-none absolute top-full -mt-1 whitespace-nowrap rounded-box-xs bg-surface-raised px-1.5 py-0.5 text-[11px] font-bold",
+                    "pointer-events-none absolute top-full -mt-1 whitespace-nowrap rounded-box-xs bg-surface-raised px-1.5 py-0.5 text-[length:var(--app-type-11)] font-bold",
                     align,
                   )}
                 >
@@ -577,7 +577,7 @@ export function MapPlace({ data, seed, onMistake, onDone }: MechanicProps<Extrac
             >
               {data.pins[i].label}
               {done.includes(i) && (
-                <span className="hidden text-[13px] font-normal lg:block">
+                <span className="hidden text-[length:var(--app-type-13)] font-normal lg:block">
                   {data.pins[i].year} — {data.pins[i].note}
                 </span>
               )}

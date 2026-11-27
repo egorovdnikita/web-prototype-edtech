@@ -77,7 +77,7 @@ export function MistakesView({ subject }: { subject: Subject }) {
       </nav>
 
       <header>
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">
           работа над ошибками
         </h1>
         <p className="text-sm text-ink-muted">
@@ -238,11 +238,11 @@ function TrainingMistakeCard({
   return (
     <li className="flex flex-wrap items-start gap-3 rounded-box-l border border-line bg-surface-raised p-4 sm:flex-nowrap">
       <div className="min-w-0 flex-1 basis-[calc(100%-52px)] sm:basis-auto">
-        <p className="text-[13px] text-ink-muted">
+        <p className="text-[length:var(--app-type-13)] text-ink-muted">
           {FORMATS[training.format].title} · {training.topic} · {date}
         </p>
         <p className="mt-1 font-semibold leading-snug">{training.title}</p>
-        <p className="mt-1 text-[13px] text-ink-muted">
+        <p className="mt-1 text-[length:var(--app-type-13)] text-ink-muted">
           Ошиблись: <span className="text-ink">{labels.join(", ")}</span>
         </p>
       </div>
@@ -305,7 +305,7 @@ function MistakeCard({
           №{task.ege}
         </span>
         <div className="min-w-0 flex-1 basis-[calc(100%-52px)] sm:basis-auto">
-          <p className="text-[13px] text-ink-muted">
+          <p className="text-[length:var(--app-type-13)] text-ink-muted">
             {source.title}
             {source.lessonNumber && ` · урок ${source.lessonNumber}`}
             {sources.length > 1 && ` и ещё ${sources.length - 1}`} ·{" "}
@@ -320,7 +320,7 @@ function MistakeCard({
             {task.prompt}
           </p>
           {!open && (
-            <p className="mt-1 text-[13px] text-ink-muted">
+            <p className="mt-1 text-[length:var(--app-type-13)] text-ink-muted">
               В тесте:{" "}
               <span className="line-through decoration-2">
                 {givenText || "нет ответа"}

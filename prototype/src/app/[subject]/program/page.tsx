@@ -18,7 +18,7 @@ export default function ProgramPage({ params }: { params: { subject: Subject } }
     <WithRail rail={<MeetingsCard subject={params.subject} />}>
       <div className="flex flex-col gap-5">
         <header>
-          <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">программа курса</h1>
+          <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">программа курса</h1>
           <p className="text-sm text-ink-muted">
             {SUBJECTS[params.subject].title} · {course.product} · тариф «{course.tariff}» · {course.period}
           </p>
@@ -26,7 +26,7 @@ export default function ProgramPage({ params }: { params: { subject: Subject } }
 
         <ProgramTabs subject={params.subject} active="weeks" />
 
-        <p className="flex items-start gap-2 rounded-box-m bg-surface-subtle p-3 text-[13px] text-ink-muted">
+        <p className="flex items-start gap-2 rounded-box-m bg-surface-subtle p-3 text-[length:var(--app-type-13)] text-ink-muted">
           Здесь только материалы и задания вашего тарифа. Уроки открываются по субботам и вторникам; прошедшие недели до
           вашего старта не открываются — пропущенное будет в повторении.
         </p>
@@ -62,7 +62,7 @@ export default function ProgramPage({ params }: { params: { subject: Subject } }
                     <span className="block font-bold">
                       Неделя {week.number} {current && <span>· сейчас</span>}
                     </span>
-                    <span className="block text-[13px] text-ink-muted">
+                    <span className="block text-[length:var(--app-type-13)] text-ink-muted">
                       {week.range} · {week.lessons.length} {week.lessons.length === 1 ? "урок" : "урока"}
                     </span>
                   </span>
@@ -88,7 +88,7 @@ export default function ProgramPage({ params }: { params: { subject: Subject } }
                               <span className={cn("block font-semibold", locked && "text-ink-muted")}>
                                 Урок {lesson.number}. {lesson.title}
                               </span>
-                              <span className="block text-[13px] text-ink-muted">
+                              <span className="block text-[length:var(--app-type-13)] text-ink-muted">
                                 {locked ? `откроется ${lesson.opens}` : lesson.status === "done" ? "пройден" : `открыт ${lesson.opens}`}
                               </span>
                             </span>

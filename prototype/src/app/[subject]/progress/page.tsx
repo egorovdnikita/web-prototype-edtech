@@ -21,7 +21,7 @@ export default function ProgressPage({ params }: { params: { subject: Subject } 
     <WithRail rail={<GradebookCard subject={subject} />}>
       <div className="flex flex-col gap-5">
         <header className="flex flex-col gap-3">
-          <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">прогресс</h1>
+          <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">прогресс</h1>
           <ProgressTabs subject={subject} />
           <p className="text-sm text-ink-muted">Считается по сданным работам и просмотренным урокам, а не по галочкам.</p>
         </header>
@@ -35,8 +35,8 @@ export default function ProgressPage({ params }: { params: { subject: Subject } 
             className="flex flex-col rounded-box-l border border-line bg-surface-raised p-4 no-underline hover:border-line-strong"
           >
             <span className="text-sm font-semibold text-ink-muted">Работа над ошибками</span>
-            <span className="app-display mt-1 text-[32px] leading-none">{stats.mistakesLeft}</span>
-            <span className="mt-auto pt-2 text-[13px] font-semibold text-ink-accent">перерешать →</span>
+            <span className="app-display mt-1 text-[length:var(--font-size-32)] leading-none">{stats.mistakesLeft}</span>
+            <span className="mt-auto pt-2 text-[length:var(--app-type-13)] font-semibold text-ink-accent">перерешать →</span>
           </Link>
         </section>
 
@@ -86,16 +86,16 @@ export default function ProgressPage({ params }: { params: { subject: Subject } 
         {/* Решаемость по номерам ЕГЭ */}
         <section className="rounded-box-l border border-line bg-surface-raised p-4">
           <h2 className="font-bold">Решаемость по номерам ЕГЭ</h2>
-          <p className="text-[13px] text-ink-muted">По последней попытке каждого теста.</p>
+          <p className="text-[length:var(--app-type-13)] text-ink-muted">По последней попытке каждого теста.</p>
           {stats.ege.length === 0 ? (
             <p className="mt-2 text-sm text-ink-muted">Решите первый тест — здесь появится статистика.</p>
           ) : (
             <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {stats.ege.map((e) => (
                 <li key={e.number} className="rounded-box-m bg-surface-subtle p-3">
-                  <span className="block text-[13px] font-semibold text-ink-muted">№{e.number}</span>
+                  <span className="block text-[length:var(--app-type-13)] font-semibold text-ink-muted">№{e.number}</span>
                   <span className={cn("app-display text-2xl", e.percent < 60 && "text-ink-accent")}>{e.percent}%</span>
-                  <span className="block text-[11px] text-ink-muted">заданий: {e.total}</span>
+                  <span className="block text-[length:var(--app-type-11)] text-ink-muted">заданий: {e.total}</span>
                 </li>
               ))}
             </ul>
@@ -111,7 +111,7 @@ export default function ProgressPage({ params }: { params: { subject: Subject } 
                 <Link href={`/${subject}/work/${item.id}/result`} className="flex items-center justify-between gap-3 py-2.5 text-sm no-underline">
                   <span className="min-w-0">
                     <span className="block font-semibold">{item.title}</span>
-                    <span className="block text-[13px] text-ink-muted">
+                    <span className="block text-[length:var(--app-type-13)] text-ink-muted">
                       {WORKS[item.id].check === "auto" ? `попыток: ${attempts}` : WORKS[item.id].check === "curator" ? "проверяет куратор" : "самопроверка"}
                     </span>
                   </span>
@@ -130,11 +130,11 @@ function Stat({ title, value, note, bar, soft }: { title: string; value: string;
   return (
     <section className="flex flex-col rounded-box-l border border-line bg-surface-raised p-4">
       <span className="text-sm font-semibold text-ink-muted">{title}</span>
-      <span className="app-display mt-1 text-[32px] leading-none">{value}</span>
+      <span className="app-display mt-1 text-[length:var(--font-size-32)] leading-none">{value}</span>
       <span className="mt-2 h-2 rounded-full bg-surface-subtle" aria-hidden>
         <span className={cn("block h-full rounded-full", soft ? "bg-ink-subtle" : "bg-accent")} style={{ width: `${bar}%` }} />
       </span>
-      <span className="mt-2 text-[13px] text-ink-muted">{note}</span>
+      <span className="mt-2 text-[length:var(--app-type-13)] text-ink-muted">{note}</span>
     </section>
   );
 }

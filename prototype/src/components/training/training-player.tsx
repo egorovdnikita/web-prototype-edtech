@@ -110,12 +110,12 @@ export function TrainingPlayer({
       </nav>
 
       <header className="flex flex-col gap-2">
-        <p className="flex flex-wrap items-center gap-x-2 text-[13px] font-semibold text-ink-muted">
+        <p className="flex flex-wrap items-center gap-x-2 text-[length:var(--app-type-13)] font-semibold text-ink-muted">
           <span className="rounded-full bg-surface-subtle px-2 py-0.5 text-ink">{format.title}</span>
           <span>{training.topic}</span>
           {!fixing && <span>· {training.minutes} мин</span>}
         </p>
-        <h1 className="app-display text-[26px] normal-case leading-tight sm:text-[32px]">{training.title}</h1>
+        <h1 className="app-display text-[length:var(--app-type-26)] normal-case leading-tight sm:text-[length:var(--font-size-32)]">{training.title}</h1>
         <p className="flex items-start gap-2 font-semibold">
           {training.action}
         </p>
@@ -163,8 +163,8 @@ export function TrainingPlayer({
             </p>
           )}
           <div>
-            <p className="text-[13px] font-bold uppercase tracking-wide text-ink-muted">на заметку</p>
-            <p className="mt-1 text-[15px] leading-relaxed">{training.explanation}</p>
+            <p className="text-[length:var(--app-type-13)] font-bold uppercase tracking-wide text-ink-muted">на заметку</p>
+            <p className="mt-1 text-[length:var(--app-type-15)] leading-relaxed">{training.explanation}</p>
           </div>
           {!fixing && best && best.tries > 1 && (
             <p className="text-sm text-ink-muted">

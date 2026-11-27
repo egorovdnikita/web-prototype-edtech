@@ -90,7 +90,7 @@ npm run sync:box-ui                         # из ../../box-ui
 BOX_UI_DIR=/path/to/box-ui npm run sync:box-ui
 ```
 
-Иконки — только те, что перечислены в `scripts/icons.json` (два стиля: linear и bold). Нужна новая — добавить имя и перезапустить sync.
+Иконки — прежний снимок по `scripts/icons.json` (два стиля: linear и bold). Синхронизация токенов его не обновляет; обновление иконок и TS-примитивов — отдельная задача.
 
 Стиль — моды Box UI в одном месте, `src/lib/style.ts`: Brand · Color `monochrome`, Brand · Typography `inter` (Inter грузит `next/font`), Brand · Icon `bold` (стрелки всегда контурные), радиусы `medium` (на телефоне Box UI сам берёт ступень меньше), светлая тема. Слой плоский: белая страница, карточки отделяют тонкие обводки, теней нет. Предмету можно дать свою моду Brand · Color одной строкой в `style.ts`.
 
@@ -104,3 +104,5 @@ BOX_UI_DIR=/path/to/box-ui npm run sync:box-ui
 Контраст (`node ../scripts/contrast.mjs --palette`): белый на чёрной кнопке — 21, основной текст на белом — 17.93; статусный текст: positive 8.05, warning 7.09, negative 10.02. Иконки `content-subtle` (#A3A3A3) — 2.52: только рядом с подписью. Вторичный текст Box UI (#737373) на сером слое даёт 4.35 — ниже AA, поэтому в прототипе он заменён на neutral-600 (#525252): 7.81 на белом, 7.17 на сером. Это стоит исправить в самой Box UI.
 
 В компонентах нет hex: Tailwind-цвета `surface-*`, `accent-*`, `ink-*`, `line-*`, `status-*` и радиусы `rounded-box-*` смотрят в токены (`tailwind.config.ts`). Радиусы названы `box-*`, потому что `rounded-s` и `rounded-l` в Tailwind заняты логическими сторонами.
+
+Подробный контракт синхронизации, проверки и сохранённые конфликты: [docs/TOKENS.md](../docs/TOKENS.md). `npm run sync:box-ui` обновляет только токены и CSS; TS-примитивы и иконки не затрагивает. Перед публикацией: `npm run verify:tokens`.

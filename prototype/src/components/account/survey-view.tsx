@@ -57,15 +57,15 @@ export function SurveyView({ subject, probe }: { subject: Subject; probe: { id: 
 
   const chip = (on: boolean) =>
     cn(
-      "min-h-11 rounded-full border-2 px-4 text-[15px] font-semibold transition-colors",
+      "min-h-11 rounded-full border-2 px-4 text-[length:var(--app-type-15)] font-semibold transition-colors",
       on ? "border-accent bg-surface-raised" : "border-line bg-surface-page",
     );
 
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-5">
       <header>
-        <p className="text-[13px] font-semibold text-ink-muted">2 минуты · текст — по желанию</p>
-        <h1 className="app-display text-[26px] normal-case leading-tight sm:text-[32px]">Как прошёл {probe.title.toLowerCase()}?</h1>
+        <p className="text-[length:var(--app-type-13)] font-semibold text-ink-muted">2 минуты · текст — по желанию</p>
+        <h1 className="app-display text-[length:var(--app-type-26)] normal-case leading-tight sm:text-[length:var(--font-size-32)]">Как прошёл {probe.title.toLowerCase()}?</h1>
       </header>
 
       <fieldset className="flex flex-col gap-2">

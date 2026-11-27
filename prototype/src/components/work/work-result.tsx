@@ -51,7 +51,7 @@ function ScoreHeader({ title, score, max, label }: { title: string; score: numbe
     <header className="rounded-box-l bg-surface-subtle p-5">
       <p className="text-sm font-semibold">{title}</p>
       <p className="mt-1 flex items-baseline gap-2">
-        <span className="app-display text-[44px] leading-none">
+        <span className="app-display text-[length:var(--font-size-44)] leading-none">
           {score === null ? "—" : <span>{score}</span>}
         </span>
         <span className="text-lg font-bold">из {max}</span>
@@ -105,7 +105,7 @@ function TestResult({ subject, id, title, work, record }: { subject: Subject; id
                 />
                 Задание {i + 1} · {ok ? "верно" : "неверно"}
               </p>
-              <p className="mt-1 text-[15px] leading-relaxed">{task.prompt}</p>
+              <p className="mt-1 text-[length:var(--app-type-15)] leading-relaxed">{task.prompt}</p>
               <p className="mt-2 text-sm">
                 Ваш ответ: <span className={cn("font-bold", !ok && "line-through decoration-2")}>{shown || "нет ответа"}</span>
                 {!ok && (
@@ -221,7 +221,7 @@ function CuratorResult({ id, subject, title, work, record }: { id: string; subje
               <p className="mt-2 rounded-box-m bg-surface-subtle p-3 text-sm leading-relaxed">{record.submitted!.answers[task.id]}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {task.criteria.map((c) => (
-                  <li key={c.code} className="rounded-full border border-line px-3 py-1 text-[13px]">
+                  <li key={c.code} className="rounded-full border border-line px-3 py-1 text-[length:var(--app-type-13)]">
                     <span className="font-bold">{c.code}</span> {c.title}: {scores[c.code] ?? 0}/{c.max}
                   </li>
                 ))}
@@ -310,13 +310,13 @@ function SelfCheck({ id, title, work, record }: { id: string; title: string; wor
             <p className="mt-1 text-sm text-ink-muted">{task.prompt}</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <div>
-                <p className="text-[13px] font-semibold text-ink-muted">Мой ответ</p>
+                <p className="text-[length:var(--app-type-13)] font-semibold text-ink-muted">Мой ответ</p>
                 <p className="mt-1 whitespace-pre-line rounded-box-m bg-surface-subtle p-3 text-sm leading-relaxed">
                   {record.submitted!.answers[task.id] || "нет ответа"}
                 </p>
               </div>
               <div>
-                <p className="text-[13px] font-semibold text-ink-muted">Ключ</p>
+                <p className="text-[length:var(--app-type-13)] font-semibold text-ink-muted">Ключ</p>
                 <p className="mt-1 rounded-box-m border border-line p-3 text-sm leading-relaxed bg-surface-raised">{task.reference}</p>
               </div>
             </div>
@@ -325,7 +325,7 @@ function SelfCheck({ id, title, work, record }: { id: string; title: string; wor
                 <legend className="text-sm font-bold">
                   {c.code} · {c.title}
                 </legend>
-                <p className="text-[13px] text-ink-muted">{c.hint}</p>
+                <p className="text-[length:var(--app-type-13)] text-ink-muted">{c.hint}</p>
                 <div className="mt-2 flex gap-2">
                   {Array.from({ length: c.max + 1 }, (_, v) => {
                     const selected = (editing ? draft : record.selfScores)?.[task.id]?.[c.code] === v;
@@ -373,7 +373,7 @@ function SelfCheck({ id, title, work, record }: { id: string; title: string; wor
           Изменить оценку
         </Button>
       )}
-      {editing && !complete && <p className="-mt-2 text-[13px] text-ink-muted">Поставьте балл по каждому критерию.</p>}
+      {editing && !complete && <p className="-mt-2 text-[length:var(--app-type-13)] text-ink-muted">Поставьте балл по каждому критерию.</p>}
     </>
   );
 }

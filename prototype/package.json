@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "sync:box-ui": "node scripts/sync-box-ui.mjs"
+    "sync:box-ui": "node scripts/sync-box-ui.mjs",
+    "check:box-ui": "node scripts/sync-box-ui.mjs --check",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "verify:tokens": "npm run check:box-ui && npm run check:tokens"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

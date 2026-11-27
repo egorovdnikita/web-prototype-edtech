@@ -36,10 +36,10 @@ export function RecordingView({ subject, recording: r }: { subject: Subject; rec
       </nav>
 
       <header>
-        <p className="text-[13px] font-semibold text-ink-muted">
+        <p className="text-[length:var(--app-type-13)] font-semibold text-ink-muted">
           запись от {r.date} · ведёт {r.host} · {r.duration}
         </p>
-        <h1 className="text-[22px] font-extrabold leading-tight sm:text-[28px]">{r.title}</h1>
+        <h1 className="text-[length:var(--app-type-22)] font-extrabold leading-tight sm:text-[length:var(--font-size-28)]">{r.title}</h1>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -64,7 +64,7 @@ export function RecordingView({ subject, recording: r }: { subject: Subject; rec
                 aria-pressed={position === t.at}
                 onClick={() => setPosition(t.at)}
                 className={cn(
-                  "shrink-0 rounded-full border px-3 py-1.5 text-[13px] transition-colors",
+                  "shrink-0 rounded-full border px-3 py-1.5 text-[length:var(--app-type-13)] transition-colors",
                   position === t.at ? "border-accent bg-surface-raised text-ink" : "border-line text-ink-muted hover:border-line-strong",
                 )}
               >
@@ -82,17 +82,17 @@ export function RecordingView({ subject, recording: r }: { subject: Subject; rec
                 const later = now !== null && seconds(line.at) > now;
                 return (
                   <li key={line.at + line.author} className={cn("text-sm transition-opacity", later && "opacity-40")}>
-                    <button type="button" onClick={() => setPosition(line.at)} className="mr-1.5 text-[12px] font-bold text-ink-accent">
+                    <button type="button" onClick={() => setPosition(line.at)} className="mr-1.5 text-[length:var(--font-size-12)] font-bold text-ink-accent">
                       {line.at}
                     </button>
                     <span className={cn("font-bold", line.host && "text-ink-accent")}>{line.author}</span>
-                    {line.host && <span className="ml-1 text-[11px] font-semibold text-ink-muted">ведущий</span>}
+                    {line.host && <span className="ml-1 text-[length:var(--app-type-11)] font-semibold text-ink-muted">ведущий</span>}
                     <p className="mt-0.5 leading-snug">{line.text}</p>
                   </li>
                 );
               })}
             </ol>
-            <p className="border-t border-line-subtle px-4 py-2 text-[12px] text-ink-muted">
+            <p className="border-t border-line-subtle px-4 py-2 text-[length:var(--font-size-12)] text-ink-muted">
               Нажмите на время — запись перемотается к вопросу.
             </p>
           </section>
@@ -104,7 +104,7 @@ export function RecordingView({ subject, recording: r }: { subject: Subject; rec
           >
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">Задачник</span>
-              <span className="block text-[13px] text-ink-muted">{workbook ? "Скачан — в прототипе файл не сохраняется" : r.workbook}</span>
+              <span className="block text-[length:var(--app-type-13)] text-ink-muted">{workbook ? "Скачан — в прототипе файл не сохраняется" : r.workbook}</span>
             </span>
             <Icon name={workbook ? "check-circle" : "alt-arrow-down"} variant={workbook ? "bold" : "linear"} size="min" />
           </button>

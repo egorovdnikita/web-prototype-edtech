@@ -25,7 +25,7 @@ export function DistributionGate({ subject, id, children }: { subject: Subject; 
     <section className="mx-auto flex max-w-xl flex-col gap-4 rounded-box-l border border-line bg-surface-raised p-6">
       <div>
         <h1 className="text-xl font-extrabold leading-tight">ДЗ откроется, когда назначат наставника</h1>
-        <p className="mt-2 text-[15px] leading-relaxed">
+        <p className="mt-2 text-[length:var(--app-type-15)] leading-relaxed">
           {curator
             ? "Ваше ДЗ проверяет куратор — сдать его можно, когда назначат наставника и проверяющего."
             : "Сдача ДЗ откроется вместе с распределением: у каждого ученика есть наставник, а пробники проверяет проверяющий."}{" "}

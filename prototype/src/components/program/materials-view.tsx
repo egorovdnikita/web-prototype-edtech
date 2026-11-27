@@ -80,7 +80,7 @@ export function MaterialsView({ subject }: { subject: Subject }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={subject === "soc" ? "Поиск: демоверсия, учебник, задание 25…" : "Поиск: демоверсия, сборник, карты…"}
-          className="w-full rounded-full border border-line-strong bg-surface-raised px-4 py-2.5 text-[15px] focus:border-accent"
+          className="w-full rounded-full border border-line-strong bg-surface-raised px-4 py-2.5 text-[length:var(--app-type-15)] focus:border-accent"
         />
       </label>
 
@@ -117,7 +117,7 @@ export function MaterialsView({ subject }: { subject: Subject }) {
           {section === "all" && now.length > 0 && (
             <section className="rounded-box-l bg-surface-subtle p-4">
               <h2 className="app-display text-lg">сейчас по программе</h2>
-              <p className="text-[13px]">К урокам этой недели и ближайшей сессии.</p>
+              <p className="text-[length:var(--app-type-13)]">К урокам этой недели и ближайшей сессии.</p>
               <ul className="mt-3 divide-y divide-line-subtle overflow-hidden rounded-box-m bg-surface-raised">
                 {now.map(({ item, group }) => row(item, `${SECTIONS[group.section].title} · ${group.title}`))}
               </ul>
@@ -128,7 +128,7 @@ export function MaterialsView({ subject }: { subject: Subject }) {
             <section key={s} className="flex flex-col gap-3">
               <div>
                 <h2 className="text-lg font-bold">{SECTIONS[s].title}</h2>
-                <p className="text-[13px] text-ink-muted">
+                <p className="text-[length:var(--app-type-13)] text-ink-muted">
                   {SECTIONS[s].text}
                   {s === "sessions" && !exams && ` · на тарифе «${COURSES[subject].tariff}» зачёта нет — только тест и пробник`}
                 </p>
@@ -148,7 +148,7 @@ export function MaterialsView({ subject }: { subject: Subject }) {
                     </p>
                   ) : (
                     <div key={g.title} className="overflow-hidden rounded-box-l border border-line bg-surface-raised">
-                      <h3 className="border-b border-line-subtle px-4 py-2.5 text-[13px] font-bold uppercase tracking-wide text-ink-muted">
+                      <h3 className="border-b border-line-subtle px-4 py-2.5 text-[length:var(--app-type-13)] font-bold uppercase tracking-wide text-ink-muted">
                         {g.title}
                       </h3>
                       <ul className="divide-y divide-line-subtle">{g.items.map((i) => row(i))}</ul>
@@ -189,14 +189,14 @@ function MaterialRow({
   const body = (
     <>
       <span className="min-w-0 flex-1">
-        {hint && <span className="block text-[12px] text-ink-muted">{hint}</span>}
+        {hint && <span className="block text-[length:var(--font-size-12)] text-ink-muted">{hint}</span>}
         <span className="block font-semibold leading-snug">{item.title}</span>
-        {(item.soon ?? item.meta) && <span className="block text-[13px] text-ink-muted">{item.soon ?? item.meta}</span>}
+        {(item.soon ?? item.meta) && <span className="block text-[length:var(--app-type-13)] text-ink-muted">{item.soon ?? item.meta}</span>}
       </span>
       {item.soon ? (
         <Icon name="lock-keyhole" size="xs" className="shrink-0" />
       ) : viewed ? (
-        <span className="flex shrink-0 items-center gap-1 text-[13px] font-semibold text-status-ink">
+        <span className="flex shrink-0 items-center gap-1 text-[length:var(--app-type-13)] font-semibold text-status-ink">
           <Icon name="check-circle" variant="bold" size="min" />
           <span className="hidden sm:inline">просмотрено</span>
         </span>

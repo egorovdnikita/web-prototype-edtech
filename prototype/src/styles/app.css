@@ -55,8 +55,8 @@
 
 .app-display {
   font-family: var(--font-family-heading);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--app-display-tracking);
 }
 /* Заголовки начинаются с заглавной (тексты в коде написаны строчными);
  * логотип — знак, его регистр не трогаем. */
@@ -82,4 +82,18 @@
   .app-shake {
     animation: none;
   }
+}
+
+/* Локальные значения без эквивалента Box UI; назначение и конфликты — docs/TOKENS.md. */
+:root {
+  --app-display-tracking: -0.03em;
+  --app-type-9: 9px;
+  --app-type-11: 11px;
+  --app-type-13: 13px;
+  --app-type-15: 15px;
+  --app-type-17: 17px;
+  --app-type-22: 22px;
+  --app-type-26: 26px;
+  --app-type-30: 30px;
+  --app-type-34: 34px;
 }

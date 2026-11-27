@@ -12,7 +12,7 @@ import { PROFILE, tzLabel } from "@mocks/notifications";
 
 function Check({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
-    <li className="flex items-start gap-2 text-[15px]">
+    <li className="flex items-start gap-2 text-[length:var(--app-type-15)]">
       <Icon
         name={ok ? "check-circle" : "lock-keyhole"}
         variant={ok ? "bold" : "linear"}
@@ -36,11 +36,11 @@ export function DemoWeek({ subject }: { subject: Subject }) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5">
       <section className="rounded-box-l bg-surface-subtle p-5">
-        <p className="text-[13px] font-bold uppercase tracking-wide">демонеделя · бесплатно</p>
-        <h1 className="app-display mt-1 text-[26px] leading-tight sm:text-[32px]">
+        <p className="text-[length:var(--app-type-13)] font-bold uppercase tracking-wide">демонеделя · бесплатно</p>
+        <h1 className="app-display mt-1 text-[length:var(--app-type-26)] leading-tight sm:text-[length:var(--font-size-32)]">
           неделя {week.number} курса — {week.range}
         </h1>
-        <p className="mt-2 text-[15px]">
+        <p className="mt-2 text-[length:var(--app-type-15)]">
           {SUBJECTS[subject].title}, {course.product.toLowerCase()}. Учитесь вместе с курсом: те же уроки и дедлайны, что у
           учеников.
         </p>
@@ -147,11 +147,11 @@ export function Welcome({ subject }: { subject: Subject }) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5">
       <header>
-        <p className="text-[13px] font-semibold text-ink-muted">курс оплачен · вы вошли под {PROFILE.email}</p>
-        <h1 className="app-display text-[28px] normal-case leading-tight sm:text-[34px]">Добро пожаловать, {profile.name}!</h1>
+        <p className="text-[length:var(--app-type-13)] font-semibold text-ink-muted">курс оплачен · вы вошли под {PROFILE.email}</p>
+        <h1 className="app-display text-[length:var(--font-size-28)] normal-case leading-tight sm:text-[length:var(--app-type-34)]">Добро пожаловать, {profile.name}!</h1>
       </header>
 
-      <p className="flex items-start gap-2 rounded-box-l bg-status-soft p-4 text-[15px]">
+      <p className="flex items-start gap-2 rounded-box-l bg-status-soft p-4 text-[length:var(--app-type-15)]">
         <Icon name="check-circle" variant="bold" size="2xs" className="mt-0.5 shrink-0 text-status-ink" />
         Работы из демонедели сохранились. ДЗ №1 «Задание 25»{" "}
         {curator ? "ушло на проверку куратору — результат в течение 3 дней." : "открыто для самопроверки по критериям."}

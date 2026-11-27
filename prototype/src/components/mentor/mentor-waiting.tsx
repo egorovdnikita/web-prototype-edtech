@@ -43,7 +43,7 @@ export function MentorWaiting({ subject }: { subject: Subject }) {
         </span>
         <div>
           <p className="text-sm text-ink-muted">ваш наставник · {SUBJECTS[subject].title.toLowerCase()}</p>
-          <h1 className="text-[24px] font-extrabold leading-tight sm:text-[28px]">Подбираем наставника</h1>
+          <h1 className="text-[length:var(--font-size-24)] font-extrabold leading-tight sm:text-[length:var(--font-size-28)]">Подбираем наставника</h1>
         </div>
       </header>
 
@@ -66,7 +66,7 @@ export function MentorWaiting({ subject }: { subject: Subject }) {
             <span className={cn("pb-4", i === steps.length - 1 && "pb-0")}>
               <span className={cn("block font-bold", s.state === "next" && "text-ink-muted")}>
                 {s.title}
-                {s.state === "now" && <span className="ml-2 rounded-full bg-accent-soft px-1.5 text-[12px] font-extrabold">сейчас</span>}
+                {s.state === "now" && <span className="ml-2 rounded-full bg-accent-soft px-1.5 text-[length:var(--font-size-12)] font-extrabold">сейчас</span>}
               </span>
               <span className="block text-sm text-ink-muted">{s.text}</span>
             </span>
@@ -76,7 +76,7 @@ export function MentorWaiting({ subject }: { subject: Subject }) {
 
       <section className="rounded-box-l bg-surface-subtle p-4">
         <h2 className="app-display text-lg">пока ждёте</h2>
-        <ul className="mt-2 flex flex-col gap-1.5 text-[15px]">
+        <ul className="mt-2 flex flex-col gap-1.5 text-[length:var(--app-type-15)]">
           <li>
             Уроки, тесты и тренировки уже открыты —{" "}
             <Link href={`/${subject}`} className="font-semibold text-ink-accent">
@@ -103,7 +103,7 @@ export function MentorWaiting({ subject }: { subject: Subject }) {
         <Button appearance="outline" size="s" onClick={() => assign(subject)}>
           Демо: назначить наставника
         </Button>
-        <p className="text-[12px] text-ink-muted">В жизни это делает учебный отдел — кнопка только для показа.</p>
+        <p className="text-[length:var(--font-size-12)] text-ink-muted">В жизни это делает учебный отдел — кнопка только для показа.</p>
       </div>
     </div>
   );

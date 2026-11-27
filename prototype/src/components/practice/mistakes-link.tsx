@@ -17,7 +17,7 @@ export function MistakesLink({ subject }: { subject: Subject }) {
     >
       <span className="min-w-0 flex-1">
         <span className="block font-bold leading-snug">Работа над ошибками</span>
-        <span className="block text-[13px] text-ink-muted">
+        <span className="block text-[length:var(--app-type-13)] text-ink-muted">
           {count || trainings.length
             ? `${[
                 count && `${count} ${plural(count, ["задание", "задания", "заданий"])} из тестов`,

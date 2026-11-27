@@ -39,7 +39,7 @@ export function LessonView({ subject, lessonId }: { subject: Subject; lessonId: 
 
       <header>
         {/* normal-case: в названиях уроков бывают римские цифры и имена собственные */}
-        <h1 className="app-display text-[28px] normal-case leading-tight sm:text-[36px]">{lesson.title}</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] normal-case leading-tight sm:text-[length:var(--font-size-36)]">{lesson.title}</h1>
         <p className="mt-1 text-sm text-ink-muted">
           Урок {lesson.number} · {locked ? `откроется ${lesson.opens}` : `открыт ${lesson.opens} · ≈ ${lesson.minutes} мин`}
         </p>
@@ -80,14 +80,14 @@ export function LessonView({ subject, lessonId }: { subject: Subject; lessonId: 
                   {lesson.timecodes.map((t) => (
                     <span
                       key={t.at}
-                      className="shrink-0 rounded-full border border-line px-3 py-1 text-[13px] text-ink-muted"
+                      className="shrink-0 rounded-full border border-line px-3 py-1 text-[length:var(--app-type-13)] text-ink-muted"
                     >
                       <span className="font-bold text-ink">{t.at}</span> {t.title}
                     </span>
                   ))}
                 </div>
               )}
-              <p className="border-t border-line-subtle px-4 py-2 text-[13px] text-ink-muted">
+              <p className="border-t border-line-subtle px-4 py-2 text-[length:var(--app-type-13)] text-ink-muted">
                 В видео встроены вопросы — они работают и на весь экран. Отметка «просмотрено» ставится сама.
               </p>
             </section>
@@ -117,7 +117,7 @@ export function LessonView({ subject, lessonId }: { subject: Subject; lessonId: 
                 aria-expanded={showExtra}
                 className="flex w-full items-center gap-2 px-3 py-2 text-left font-bold"
               >
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-surface-subtle px-2 py-0.5 text-[11px] text-ink-muted">на 100</span>
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-surface-subtle px-2 py-0.5 text-[length:var(--app-type-11)] text-ink-muted">на 100</span>
                 Для тех, кто хочет больше ({extra.length})
                 <Icon name={showExtra ? "alt-arrow-up" : "alt-arrow-down"} size="2xs" className="ml-auto" />
               </button>
@@ -129,7 +129,7 @@ export function LessonView({ subject, lessonId }: { subject: Subject; lessonId: 
                 </ul>
               )}
               {!showExtra && (
-                <p className="px-3 pb-2 text-[13px] text-ink-muted">Не входит в план и зачётку — по желанию.</p>
+                <p className="px-3 pb-2 text-[length:var(--app-type-13)] text-ink-muted">Не входит в план и зачётку — по желанию.</p>
               )}
             </section>
           )}
@@ -142,7 +142,7 @@ export function LessonView({ subject, lessonId }: { subject: Subject; lessonId: 
             href={`/${subject}/lesson/${prev.id}`}
             className="rounded-box-l border border-line bg-surface-raised p-3 no-underline hover:border-line-strong"
           >
-            <span className="flex items-center gap-1 text-[13px] text-ink-muted">
+            <span className="flex items-center gap-1 text-[length:var(--app-type-13)] text-ink-muted">
               <Icon name="alt-arrow-left" size="min" /> назад
             </span>
             <span className="line-clamp-2 text-sm font-semibold">Урок {prev.number}. {prev.title}</span>
@@ -158,7 +158,7 @@ export function LessonView({ subject, lessonId }: { subject: Subject; lessonId: 
               next.status === "locked" && "opacity-70",
             )}
           >
-            <span className="flex items-center justify-end gap-1 text-[13px] text-ink-muted">
+            <span className="flex items-center justify-end gap-1 text-[length:var(--app-type-13)] text-ink-muted">
               дальше <Icon name={next.status === "locked" ? "lock-keyhole" : "alt-arrow-right"} size="min" />
             </span>
             <span className="line-clamp-2 text-sm font-semibold">Урок {next.number}. {next.title}</span>

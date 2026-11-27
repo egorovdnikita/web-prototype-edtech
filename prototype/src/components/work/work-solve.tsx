@@ -71,7 +71,7 @@ export function WorkSolve({ subject, id }: { subject: Subject; id: string }) {
       </nav>
 
       <header className="flex flex-col gap-1">
-        <h1 className="text-[24px] font-extrabold leading-tight sm:text-[30px]">{found.item.title}</h1>
+        <h1 className="text-[length:var(--font-size-24)] font-extrabold leading-tight sm:text-[length:var(--app-type-30)]">{found.item.title}</h1>
         <p className="text-sm text-ink-muted">
           {work.tasks.length} {plural(work.tasks.length, ["задание", "задания", "заданий"])}
           {found.item.due && ` · ${found.item.due}`}
@@ -108,7 +108,7 @@ export function WorkSolve({ subject, id }: { subject: Subject; id: string }) {
           ))}
       </div>
       {timerLeft !== null && (
-        <p className="-mt-2 text-[13px] text-ink-muted">Когда время выйдет, работа сдастся сама с теми ответами, что есть.</p>
+        <p className="-mt-2 text-[length:var(--app-type-13)] text-ink-muted">Когда время выйдет, работа сдастся сама с теми ответами, что есть.</p>
       )}
 
       {/* Навигатор номеров */}
@@ -142,7 +142,7 @@ export function WorkSolve({ subject, id }: { subject: Subject; id: string }) {
         onChange={(v) => setAnswer(id, task.id, v)}
       />
 
-      <p className="flex items-center gap-1.5 text-[13px] text-ink-muted">
+      <p className="flex items-center gap-1.5 text-[length:var(--app-type-13)] text-ink-muted">
 Ответы сохраняются сами — можно закрыть и вернуться.
       </p>
 
@@ -188,7 +188,7 @@ export function WorkSolve({ subject, id }: { subject: Subject; id: string }) {
 function TaskCard({ task, number, value, onChange }: { task: Task; number: number; value: string; onChange: (v: string) => void }) {
   return (
     <section className="rounded-box-l border border-line bg-surface-raised p-4 sm:p-5">
-      <p className="text-[13px] font-semibold text-ink-muted">
+      <p className="text-[length:var(--app-type-13)] font-semibold text-ink-muted">
         Задание {number} · №{task.ege} ЕГЭ{task.type === "long" && " · развёрнутый ответ"}
       </p>
       <p className="mt-2 font-semibold leading-relaxed">{task.prompt}</p>
@@ -204,7 +204,7 @@ export function AnswerField({ task, value, onChange }: { task: Task; value: stri
       {task.type === "choice" && (
         <fieldset className="mt-4">
           <legend className="sr-only">Варианты ответа</legend>
-          <p className="mb-2 text-[13px] text-ink-muted">
+          <p className="mb-2 text-[length:var(--app-type-13)] text-ink-muted">
             {task.answer.length > 1 ? "Отметьте все верные варианты." : "Отметьте один вариант."}
           </p>
           <ul className="flex flex-col gap-2">
@@ -241,7 +241,7 @@ export function AnswerField({ task, value, onChange }: { task: Task; value: stri
             })}
           </ul>
           {task.answer.length > 1 && (
-            <p className="mt-2 text-[13px] text-ink-muted">
+            <p className="mt-2 text-[length:var(--app-type-13)] text-ink-muted">
               В бланк: <span className="font-bold text-ink">{value || "—"}</span>
             </p>
           )}
@@ -250,7 +250,7 @@ export function AnswerField({ task, value, onChange }: { task: Task; value: stri
 
       {task.type === "short" && (
         <label className="mt-4 block">
-          <span className="mb-1 block text-[13px] font-semibold text-ink-muted">Ответ</span>
+          <span className="mb-1 block text-[length:var(--app-type-13)] font-semibold text-ink-muted">Ответ</span>
           <input
             value={value}
             onChange={(e) => onChange(e.target.value)}
@@ -265,7 +265,7 @@ export function AnswerField({ task, value, onChange }: { task: Task; value: stri
       {task.type === "long" && (
         <div className="mt-4 flex flex-col gap-2">
           <label className="block">
-            <span className="mb-1 block text-[13px] font-semibold text-ink-muted">Ваш ответ</span>
+            <span className="mb-1 block text-[length:var(--app-type-13)] font-semibold text-ink-muted">Ваш ответ</span>
             <textarea
               value={value}
               onChange={(e) => onChange(e.target.value)}

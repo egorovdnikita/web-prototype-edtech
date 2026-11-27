@@ -92,7 +92,7 @@ export function WeekPlanner({ subject }: { subject: Subject }) {
           <Icon name="alt-arrow-left" size="2xs" className="text-current" />
         </button>
         <div className="min-w-0 flex-1 text-center sm:text-left">
-          <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">
+          <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">
             {isCurrent ? "задачи на неделю" : `неделя ${week.number}`}
           </h1>
           <p className="text-sm text-ink-muted">
@@ -123,7 +123,7 @@ export function WeekPlanner({ subject }: { subject: Subject }) {
           <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${percent}%` }} />
         </div>
         {progress.total > progress.open && (
-          <p className="mt-2 text-[13px] text-ink-muted">
+          <p className="mt-2 text-[length:var(--app-type-13)] text-ink-muted">
             {progress.total - progress.open - progress.waiting > 0 &&
               `Ещё ${progress.total - progress.open - progress.waiting} откроются по расписанию. `}
             {progress.waiting > 0 && `ДЗ (${progress.waiting}) — после распределения к наставнику. `}
@@ -261,7 +261,7 @@ function LessonGroup({
           <span className="block font-bold leading-snug">
             Урок {lesson.number}. {lesson.title}
           </span>
-          <span className="block text-[13px] text-ink-muted">
+          <span className="block text-[length:var(--app-type-13)] text-ink-muted">
             {locked ? `откроется ${lesson.opens}` : `≈ ${lesson.minutes} мин · обязательное ${done} из ${required.length}`}
           </span>
         </span>

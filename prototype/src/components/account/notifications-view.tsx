@@ -61,7 +61,7 @@ export function NotificationsView({ subject }: { subject: Subject }) {
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">уведомления</h1>
+          <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">уведомления</h1>
           <p className="text-sm text-ink-muted">
             {newCount ? `Новых: ${newCount}. ` : "Новых нет. "}
             Открыли список — они прочитаны, отмечать не нужно.
@@ -99,7 +99,7 @@ export function NotificationsView({ subject }: { subject: Subject }) {
       ) : (
         days.map((day) => (
           <section key={day} className="flex flex-col gap-2">
-            <h2 className="text-[13px] font-bold uppercase tracking-wide text-ink-muted">{day}</h2>
+            <h2 className="text-[length:var(--app-type-13)] font-bold uppercase tracking-wide text-ink-muted">{day}</h2>
             <ul className="divide-y divide-line-subtle overflow-hidden rounded-box-l border border-line bg-surface-raised">
               {shown
                 .filter((n) => dayOf(n.at) === day)
@@ -118,7 +118,7 @@ function NoticeRow({ notice: n, fresh }: { notice: Notice; fresh: boolean }) {
   const body = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-2 text-[12px] text-ink-muted">
+        <span className="flex items-center gap-2 text-[length:var(--font-size-12)] text-ink-muted">
           <span>{SUBJECTS[n.subject].title.toLowerCase()}</span>
           <span>· {timeOf(n.at)}</span>
           {fresh && <span className="rounded-full bg-accent-soft px-1.5 font-bold text-ink">новое</span>}

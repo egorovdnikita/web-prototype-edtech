@@ -16,14 +16,14 @@ import { CHANNELS, GROUPS, PROFILE, TZ_OPTIONS, tzLabel, type Channel, type Noti
 const REVIEWER: Record<Subject, string> = { soc: "куратор Сова", hist: "самопроверка ДЗ" };
 
 const field =
-  "w-full rounded-box-m border border-line-strong bg-surface-page px-3.5 py-2.5 text-[15px] font-semibold focus:border-accent";
+  "w-full rounded-box-m border border-line-strong bg-surface-page px-3.5 py-2.5 text-[length:var(--app-type-15)] font-semibold focus:border-accent";
 
 function Section({ id, title, text, children }: { id?: string; title: string; text?: string; children: ReactNode }) {
   return (
     <section id={id} className="flex scroll-mt-20 flex-col gap-3 rounded-box-l border border-line bg-surface-raised p-4 sm:p-5">
       <div>
         <h2 className="font-bold">{title}</h2>
-        {text && <p className="text-[13px] text-ink-muted">{text}</p>}
+        {text && <p className="text-[length:var(--app-type-13)] text-ink-muted">{text}</p>}
       </div>
       {children}
     </section>
@@ -33,9 +33,9 @@ function Section({ id, title, text, children }: { id?: string; title: string; te
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[13px] font-semibold text-ink-muted">{label}</span>
+      <span className="mb-1 block text-[length:var(--app-type-13)] font-semibold text-ink-muted">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-[12px] text-ink-muted">{hint}</span>}
+      {hint && <span className="mt-1 block text-[length:var(--font-size-12)] text-ink-muted">{hint}</span>}
     </label>
   );
 }
@@ -60,7 +60,7 @@ export function ProfileView() {
           {initial}
         </span>
         <div className="min-w-0 flex-1">
-          <h1 className="app-display truncate text-[28px] normal-case leading-tight sm:text-[34px]">{profile.name || "Без имени"}</h1>
+          <h1 className="app-display truncate text-[length:var(--font-size-28)] normal-case leading-tight sm:text-[length:var(--app-type-34)]">{profile.name || "Без имени"}</h1>
           <p className="text-sm text-ink-muted">
             {profile.grade} класс · {tzLabel(profile.tz)}
           </p>
@@ -85,7 +85,7 @@ export function ProfileView() {
                   aria-checked={profile.grade === g}
                   onClick={() => update({ grade: g })}
                   className={cn(
-                    "rounded-box-m border-2 py-2 text-[15px] font-semibold transition-colors",
+                    "rounded-box-m border-2 py-2 text-[length:var(--app-type-15)] font-semibold transition-colors",
                     profile.grade === g ? "border-accent bg-surface-raised" : "border-line bg-surface-page",
                   )}
                 >
@@ -131,13 +131,13 @@ export function ProfileView() {
             >
               <span className="font-bold">{SUBJECTS[s].title}</span>
               <span className="text-sm">«{COURSES[s].tariff}»</span>
-              <span className="w-full text-[13px]">
+              <span className="w-full text-[length:var(--app-type-13)]">
                 {isWaiting(s) ? "Наставника подбираем" : `Наставник — ${MENTORS[s].name} · ${REVIEWER[s]}`} · оплачено до {paidUntil(s)}
               </span>
-              <Link href={`/${s}/payment`} className="text-[13px] font-semibold text-ink-accent">
+              <Link href={`/${s}/payment`} className="text-[length:var(--app-type-13)] font-semibold text-ink-accent">
                 Оплата
               </Link>
-              <Link href={`/${s}/mentor`} className="text-[13px] font-semibold text-ink-accent">
+              <Link href={`/${s}/mentor`} className="text-[length:var(--app-type-13)] font-semibold text-ink-accent">
                 Наставник
               </Link>
             </li>
@@ -166,7 +166,7 @@ export function ProfileView() {
             <li key={g} className="flex flex-col gap-2 py-3 first:pt-0 sm:flex-row sm:items-center">
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">{GROUPS[g].title}</span>
-                <span className="block text-[13px] text-ink-muted">{GROUPS[g].text}</span>
+                <span className="block text-[length:var(--app-type-13)] text-ink-muted">{GROUPS[g].text}</span>
               </span>
               <span className="flex flex-wrap gap-2">
                 {(Object.keys(CHANNELS) as Channel[]).map((c) => {
@@ -209,7 +209,7 @@ export function ProfileView() {
           />
           <span>
             <span className="block font-semibold">Новости и акции школы</span>
-            <span className="block text-[13px] text-ink-muted">Новые курсы, интенсивы, скидки. Можно отписаться в любой момент.</span>
+            <span className="block text-[length:var(--app-type-13)] text-ink-muted">Новые курсы, интенсивы, скидки. Можно отписаться в любой момент.</span>
           </span>
         </label>
       </Section>

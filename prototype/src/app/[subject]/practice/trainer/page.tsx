@@ -13,7 +13,7 @@ export default function TrainerStatsPage({ params }: { params: { subject: Subjec
         </Link>
       </nav>
       <header>
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">статистика тренажёра</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">статистика тренажёра</h1>
         <p className="text-sm text-ink-muted">Какие номера 1 части получаются, а какие стоит подтянуть.</p>
       </header>
       <TrainerStats subject={params.subject} />

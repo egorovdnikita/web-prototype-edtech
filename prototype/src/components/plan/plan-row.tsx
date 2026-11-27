@@ -89,12 +89,12 @@ export function PlanRow({ item, href: lessonHref, now }: { item: PlanItem; href?
           {item.title}
         </span>
         {now && (
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-ink">
+          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[length:var(--app-type-11)] font-semibold text-ink">
             прямо сейчас!
           </span>
         )}
       </span>
-      <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px] text-ink-muted">
+      <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[length:var(--app-type-13)] text-ink-muted">
         <span>{kind.label}</span>
         {review ? (
           <span className="font-semibold text-ink-accent">· на проверке у куратора</span>
@@ -113,7 +113,7 @@ export function PlanRow({ item, href: lessonHref, now }: { item: PlanItem; href?
 
   // «на 100» — про допы к урокам. Встречи по записи и так по желанию.
   const extra = !item.required && item.kind !== "meeting" && (
-    <span className="shrink-0 whitespace-nowrap rounded-full bg-surface-subtle px-2 py-0.5 text-[11px] font-semibold text-ink-muted">на 100</span>
+    <span className="shrink-0 whitespace-nowrap rounded-full bg-surface-subtle px-2 py-0.5 text-[length:var(--app-type-11)] font-semibold text-ink-muted">на 100</span>
   );
 
   const row = cn(

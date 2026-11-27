@@ -27,7 +27,7 @@ export default function MorePage({ params }: { params: { subject: Subject } }) {
   const waiting = isWaiting(params.subject);
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
-      <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">ещё</h1>
+      <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">ещё</h1>
       <ul className="divide-y divide-line-subtle overflow-hidden rounded-box-l border border-line bg-surface-raised">
         {ROWS.map((r) => (
           <li key={r.id} id={r.id}>
@@ -49,7 +49,7 @@ export default function MorePage({ params }: { params: { subject: Subject } }) {
           />
           <span>
             <span className="block font-semibold">Новый ученик: ещё не распределён</span>
-            <span className="block text-[13px] text-ink-muted">
+            <span className="block text-[length:var(--app-type-13)] text-ink-muted">
               {SUBJECTS[params.subject].title}: наставник не назначен, ДЗ закрыто. Назначить — на странице наставника.
             </span>
           </span>
@@ -75,7 +75,7 @@ function Row({ row, subject }: { row: (typeof ROWS)[number]; subject: Subject })
     <>
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{row.title}</span>
-        <span className="block text-[13px] text-ink-muted">{row.text}</span>
+        <span className="block text-[length:var(--app-type-13)] text-ink-muted">{row.text}</span>
       </span>
       <Icon name="alt-arrow-right" size="min" />
     </>

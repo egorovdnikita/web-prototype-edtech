@@ -65,11 +65,11 @@ export function RecheckView({ subject }: { subject: Subject }) {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-5">
       <header>
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">перепроверка бланков</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">перепроверка бланков</h1>
         <p className="text-sm text-ink-muted">После ЕГЭ: проверяющий куратор посмотрит бланки и скажет, стоит ли идти на апелляцию.</p>
       </header>
 
-      <p className="flex items-start gap-2 rounded-box-m border border-dashed border-line p-3 text-[13px] text-ink-muted">
+      <p className="flex items-start gap-2 rounded-box-m border border-dashed border-line p-3 text-[length:var(--app-type-13)] text-ink-muted">
         Откроется в июле, когда придут результаты экзамена. В прототипе можно попробовать заранее.
       </p>
 
@@ -110,7 +110,7 @@ export function RecheckView({ subject }: { subject: Subject }) {
                   <Icon name={files.length ? "check-circle" : "paperclip"} variant={files.length ? "bold" : "linear"} size="xs" className="shrink-0" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{slot.title}</span>
-                    <span className="block truncate text-[13px] text-ink-muted">{files.length ? files.join(", ") : slot.hint}</span>
+                    <span className="block truncate text-[length:var(--app-type-13)] text-ink-muted">{files.length ? files.join(", ") : slot.hint}</span>
                   </span>
                   <span className="shrink-0 text-sm font-semibold text-ink-accent">{files.length ? "Заменить" : "Загрузить"}</span>
                   {/* Файлы никуда не уходят: в прототипе запоминаем только имена. */}
@@ -130,7 +130,7 @@ export function RecheckView({ subject }: { subject: Subject }) {
             <button
               type="button"
               onClick={() => save({ files: ["forms:бланк-1.jpg", "forms:бланк-2.jpg", "scores:разбалловка.pdf"] })}
-              className="self-start text-[13px] font-semibold text-ink-muted underline"
+              className="self-start text-[length:var(--app-type-13)] font-semibold text-ink-muted underline"
             >
               Демо: подставить файлы
             </button>
@@ -155,8 +155,8 @@ export function RecheckView({ subject }: { subject: Subject }) {
 
       {(store.stage === "result" || store.stage === "appeal" || store.stage === "closed") && (
         <section className="flex flex-col gap-3 rounded-box-l border border-line bg-surface-raised p-4">
-          <p className="text-[13px] font-semibold text-ink-muted">Результат перепроверки · проверяющий куратор Лис</p>
-          <p className="text-[15px] leading-relaxed">
+          <p className="text-[length:var(--app-type-13)] font-semibold text-ink-muted">Результат перепроверки · проверяющий куратор Лис</p>
+          <p className="text-[length:var(--app-type-15)] leading-relaxed">
             В задании 25 можно претендовать на +1 балл: пример из сферы экономики раскрыт, а засчитан не был. В задании 21
             баллы сняты обоснованно — ответ не по условию.
           </p>
@@ -187,7 +187,7 @@ export function RecheckView({ subject }: { subject: Subject }) {
         <button
           type="button"
           onClick={() => save({ stage: "form", files: [] })}
-          className="self-start text-[13px] font-semibold text-ink-muted underline"
+          className="self-start text-[length:var(--app-type-13)] font-semibold text-ink-muted underline"
         >
           Демо: начать заново
         </button>

@@ -48,7 +48,7 @@ export function MeetingsCard({ subject }: { subject: Subject }) {
                 <Link href={`/${subject}/calendar?e=${e.id}`} className="flex items-start gap-3 no-underline">
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold">{e.title}</span>
-                    <span className="block text-[13px] text-ink-muted">
+                    <span className="block text-[length:var(--app-type-13)] text-ink-muted">
                       {weekday} {day}, {e.time} · {e.kind === "webinar" ? "без записи" : "вы записаны"}
                     </span>
                   </span>
@@ -111,7 +111,7 @@ export function MentorCard({ subject }: { subject: Subject }) {
         <span className="grid size-11 place-items-center rounded-full bg-surface-subtle text-lg font-bold">{mentor.initial}</span>
         <span>
           <span className="block font-semibold">{mentor.name}</span>
-          <span className="block text-[13px] text-ink-muted">{mentor.reply}</span>
+          <span className="block text-[length:var(--app-type-13)] text-ink-muted">{mentor.reply}</span>
         </span>
       </div>
       <Link

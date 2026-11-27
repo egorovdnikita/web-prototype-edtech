@@ -84,7 +84,7 @@ export function PaymentView({ subject }: { subject: Subject }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <header>
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">оплата обучения</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">оплата обучения</h1>
         <p className="text-sm text-ink-muted">Единый день оплаты — 1-е число. Цена зафиксирована на весь учебный год.</p>
       </header>
 
@@ -136,7 +136,7 @@ export function PaymentView({ subject }: { subject: Subject }) {
                       />
                       <span>
                         <span className="block font-semibold">{SUBJECTS[s].title}</span>
-                        <span className="block text-[13px] text-ink-muted">
+                        <span className="block text-[length:var(--app-type-13)] text-ink-muted">
                           «{COURSES[s].tariff}» · {rub(MONTH_PRICE[s])} в месяц
                         </span>
                       </span>
@@ -145,7 +145,7 @@ export function PaymentView({ subject }: { subject: Subject }) {
                 })}
               </div>
               {subjects.length === 1 && ALL.filter((s) => statuses[s] !== "expelled").length === 2 && (
-                <p className="mt-2 text-[13px] text-ink-muted">Оба предмета одним платежом — скидка {DISCOUNTS.bothSubjects}%.</p>
+                <p className="mt-2 text-[length:var(--app-type-13)] text-ink-muted">Оба предмета одним платежом — скидка {DISCOUNTS.bothSubjects}%.</p>
               )}
             </fieldset>
 
@@ -170,9 +170,9 @@ export function PaymentView({ subject }: { subject: Subject }) {
                     />
                     <span className="min-w-0">
                       <span className="block font-semibold">{o.label}</span>
-                      {o.note && <span className="block text-[13px] text-ink-muted">{o.note}</span>}
+                      {o.note && <span className="block text-[length:var(--app-type-13)] text-ink-muted">{o.note}</span>}
                       {o.warn && option?.id === o.id && (
-                        <span data-status="warning" className="mt-1 flex items-start gap-1.5 text-[13px] font-semibold text-status-ink">
+                        <span data-status="warning" className="mt-1 flex items-start gap-1.5 text-[length:var(--app-type-13)] font-semibold text-status-ink">
                           <Icon name="danger-circle" size="min" className="mt-0.5 shrink-0" /> {o.warn}
                         </span>
                       )}
@@ -203,7 +203,7 @@ export function PaymentView({ subject }: { subject: Subject }) {
               )}
               <div className="mt-1 flex items-baseline justify-between">
                 <dt className="font-bold">Итого</dt>
-                <dd className="app-display text-[28px]">{rub(total)}</dd>
+                <dd className="app-display text-[length:var(--font-size-28)]">{rub(total)}</dd>
               </div>
             </dl>
 
@@ -218,11 +218,11 @@ export function PaymentView({ subject }: { subject: Subject }) {
             {link && (
               <div className="rounded-box-m bg-surface-subtle p-3 text-sm">
                 <p className="font-semibold">Ссылка на оплату — {rub(total)}</p>
-                <p className="mt-1 break-all font-mono text-[13px] text-ink-muted">pay.example.com/o/7Q2K-{total}</p>
-                <p className="mt-1 text-[13px] text-ink-muted">Платить может кто угодно — доступ получите вы. Чек придёт на почту плательщика.</p>
+                <p className="mt-1 break-all font-mono text-[length:var(--app-type-13)] text-ink-muted">pay.example.com/o/7Q2K-{total}</p>
+                <p className="mt-1 text-[length:var(--app-type-13)] text-ink-muted">Платить может кто угодно — доступ получите вы. Чек придёт на почту плательщика.</p>
               </div>
             )}
-            <p className="text-[12px] text-ink-muted">Напомним об оплате за 3 дня — на почту и в мессенджер.</p>
+            <p className="text-[length:var(--font-size-12)] text-ink-muted">Напомним об оплате за 3 дня — на почту и в мессенджер.</p>
           </section>
         )
       )}
@@ -234,7 +234,7 @@ export function PaymentView({ subject }: { subject: Subject }) {
             <li key={h.date + h.what} className="flex justify-between gap-3 py-2">
               <span>
                 <span className="block">{h.what}</span>
-                <span className="block text-[12px] text-ink-muted">
+                <span className="block text-[length:var(--font-size-12)] text-ink-muted">
                   {h.date} · платил {h.payer}
                 </span>
               </span>
@@ -247,7 +247,7 @@ export function PaymentView({ subject }: { subject: Subject }) {
       {/* Переключатель сценариев — только для показа прототипа */}
       <section className="rounded-box-l border border-dashed border-line-strong p-4">
         <p className="text-sm font-bold">Демо: посмотреть состояния</p>
-        <p className="text-[13px] text-ink-muted">Сдвигает «сегодня», чтобы показать просрочку и отчисление.</p>
+        <p className="text-[length:var(--app-type-13)] text-ink-muted">Сдвигает «сегодня», чтобы показать просрочку и отчисление.</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {(Object.keys(SCENARIOS) as PaymentScenario[]).map((s) => (
             <button
@@ -335,7 +335,7 @@ function Checkout({ total, onClose, onPaid }: { total: number; onClose: () => vo
     <div role="dialog" aria-modal="true" aria-label="Оплата" className="fixed inset-0 z-30 flex items-end justify-center bg-[var(--surface-base-fill-overlay)] sm:items-center" onClick={onClose}>
       <div className="w-full max-w-md rounded-t-box-xl bg-surface-raised p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:rounded-box-xl" onClick={(e) => e.stopPropagation()}>
         <h2 className="text-lg font-extrabold">Оплата {rub(total)}</h2>
-        <p className="text-[13px] text-ink-muted">Прототип: деньги не списываются.</p>
+        <p className="text-[length:var(--app-type-13)] text-ink-muted">Прототип: деньги не списываются.</p>
         <div className="mt-3 flex flex-col gap-2">
           {[
             ["sbp", "СБП — через приложение банка"],

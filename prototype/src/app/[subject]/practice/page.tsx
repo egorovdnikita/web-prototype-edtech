@@ -22,7 +22,7 @@ export default function PracticePage({ params }: { params: { subject: Subject } 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <header>
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">практика</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">практика</h1>
         <p className="text-sm text-ink-muted">Тренируйтесь сколько хотите — в план недели и зачётку это не входит.</p>
       </header>
 
@@ -35,8 +35,8 @@ export default function PracticePage({ params }: { params: { subject: Subject } 
           const body = (
             <>
               <h2 className="font-bold leading-snug">{b.title}</h2>
-              <p className="text-[13px] text-ink-muted">{b.text}</p>
-              <p className="mt-auto text-[13px] font-semibold text-ink-accent">{b.meta(params.subject)}</p>
+              <p className="text-[length:var(--app-type-13)] text-ink-muted">{b.text}</p>
+              <p className="mt-auto text-[length:var(--app-type-13)] font-semibold text-ink-accent">{b.meta(params.subject)}</p>
             </>
           );
           const box = "flex flex-col gap-2 rounded-box-l border border-line bg-surface-raised p-4";

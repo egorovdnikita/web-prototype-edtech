@@ -99,7 +99,7 @@ export function CalendarView({ subject }: { subject: Subject }) {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-5">
       <header>
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">
           календарь
         </h1>
         <p className="text-sm text-ink-muted">
@@ -182,7 +182,7 @@ export function CalendarView({ subject }: { subject: Subject }) {
                 )}
               </h2>
               {list.length === 0 ? (
-                <p className="text-[13px] text-ink-subtle">
+                <p className="text-[length:var(--app-type-13)] text-ink-subtle">
                   Ничего не запланировано
                 </p>
               ) : (
@@ -266,14 +266,14 @@ function ExamBanner({
   const { isWaiting } = useDistribution();
   if (hasExams(subject) && isWaiting(subject)) {
     return (
-      <p className="flex items-start gap-2 rounded-box-m bg-surface-subtle p-3 text-[13px] text-ink-muted">
+      <p className="flex items-start gap-2 rounded-box-m bg-surface-subtle p-3 text-[length:var(--app-type-13)] text-ink-muted">
         Запись на зачёт откроется, когда назначат наставника: зачёт идёт по его свободным окнам.
       </p>
     );
   }
   if (!hasExams(subject)) {
     return (
-      <p className="flex items-start gap-2 rounded-box-m bg-surface-subtle p-3 text-[13px] text-ink-muted">
+      <p className="flex items-start gap-2 rounded-box-m bg-surface-subtle p-3 text-[length:var(--app-type-13)] text-ink-muted">
         Зачёты с наставником — на тарифах «Стандарт» и «Премиум». На вашем
         тарифе по {SUBJECTS[subject].title.toLowerCase()} их нет.
       </p>
@@ -366,7 +366,7 @@ function EventRow({
         <span
           className={cn(
             "block font-semibold leading-snug",
-            compact && "text-[13px]",
+            compact && "text-[length:var(--app-type-13)]",
             past && "text-ink-muted",
           )}
         >
@@ -375,7 +375,7 @@ function EventRow({
         <span
           className={cn(
             "block text-ink-muted",
-            compact ? "text-[11px]" : "text-[13px]",
+            compact ? "text-[length:var(--app-type-11)]" : "text-[length:var(--app-type-13)]",
           )}
         >
           {[
@@ -391,7 +391,7 @@ function EventRow({
           <span
             className={cn(
               "mt-1 inline-block rounded-full px-2 py-0.5 font-bold",
-              compact ? "text-[10px]" : "text-[11px]",
+              compact ? "text-[length:var(--font-size-10)]" : "text-[length:var(--app-type-11)]",
               status.tone === "accent"
                 ? "bg-accent text-accent-on"
                 : "bg-surface-subtle text-ink-muted",

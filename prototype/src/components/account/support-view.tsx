@@ -87,7 +87,7 @@ export function SupportView({ subject }: { subject: Subject }) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-5">
       <header>
-        <h1 className="app-display text-[28px] leading-tight sm:text-[34px]">техподдержка</h1>
+        <h1 className="app-display text-[length:var(--font-size-28)] leading-tight sm:text-[length:var(--app-type-34)]">техподдержка</h1>
         <p className="text-sm text-ink-muted">08:00–21:00 по Москве · отвечаем в течение 2 часов</p>
       </header>
 
@@ -97,12 +97,12 @@ export function SupportView({ subject }: { subject: Subject }) {
           <ul className="flex flex-col gap-2">
             {tickets.map((t) => (
               <li key={t.id} className="rounded-box-l border border-line bg-surface-raised p-3">
-                <p className="flex items-center gap-2 text-[13px] font-semibold text-ink-accent">
+                <p className="flex items-center gap-2 text-[length:var(--app-type-13)] font-semibold text-ink-accent">
 ждёт ответа · {t.topic}
                 </p>
                 <p className="mt-1 text-sm">{t.text}</p>
-                {t.file && <p className="mt-1 text-[12px] text-ink-muted">Скриншот: {t.file}</p>}
-                <p className="mt-1 text-[12px] text-ink-muted">Ответ придёт уведомлением и сюда — в течение 2 часов в рабочее время.</p>
+                {t.file && <p className="mt-1 text-[length:var(--font-size-12)] text-ink-muted">Скриншот: {t.file}</p>}
+                <p className="mt-1 text-[length:var(--font-size-12)] text-ink-muted">Ответ придёт уведомлением и сюда — в течение 2 часов в рабочее время.</p>
               </li>
             ))}
           </ul>
