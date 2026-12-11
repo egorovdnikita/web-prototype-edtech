@@ -43,7 +43,7 @@ Next.js · React · TypeScript · Tailwind · Box UI
 
 ## Документация
 
-- [Паспорт проекта](CLAUDE.md)
+- [Паспорт проекта](AGENTS.md)
 - [Журнал аудитов](docs/AUDIT_LOG.md)
 - [Сценарий показа](docs/demo.md)
 - [Экраны, логика и дизайн-система прототипа](prototype/README.md)
